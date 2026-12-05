@@ -1,98 +1,100 @@
-const fs = require("fs-extra");
-const path = require("path");
-const axios = require("axios");
+module.exports = {
+  config: {
+    name: "adminmention",
+    version: "2.0.0",
+    author: "SAJU ISLAM",
+    countDown: 0,
+    role: 0,
+    shortDescription: "Funny SAJU & PRIYA Mention Replies",
+    longDescription: "Funny and lovely replies when SAJU or PRIYA is mentioned",
+    category: "system"
+  },
 
-module.exports.config = {
- name: "adminmention",
- version: "4.2.0",
- role: 0,
- credit: "MOHAMMAD BADOL",
- description: "Admin Mention",
- category: "system",
- prefix: false,
- cooldown: 5
+  onStart: async function () {},
+
+  onChat: async function ({ event, message }) {
+    // 👑 Admin UIDs
+    const SAJU_ID = "100070417483483";
+    const PRIYA_ID = "61567986626293";
+
+    if (!event || !event.threadID) return;
+
+    // Mention করা ব্যক্তিদের UID
+    const mentionedIDs = event.mentions
+      ? Object.keys(event.mentions).map(String)
+      : [];
+
+    const isSajuMentioned = mentionedIDs.includes(SAJU_ID);
+    const isPriyaMentioned = mentionedIDs.includes(PRIYA_ID);
+
+    // SAJU অথবা PRIYA কাউকেই মেনশন না করলে কিছু করবে না
+    if (!isSajuMentioned && !isPriyaMentioned) return;
+
+    // 💗 SAJU-কে মেনশন করলে
+    const SAJU_REPLIES = [
+      "😂💗 𝐒𝐀𝐉𝐔 𝐁𝐇𝐀𝐈-কে মেনশন করছো? বসের কাছে প্রেমের দরখাস্ত জমা দিবা নাকি? 🤣💌",
+      "😏👑 𝐒𝐀𝐉𝐔 𝐁𝐇𝐀𝐈-কে ডাকছো কেন? WiFi শেষ, নাকি বসের কথা মনে পড়ছে? 😂📶",
+      "🤭💗 আরে আরে! বসকে মেনশন! বিয়ের দাওয়াত দিবা, নাকি GC-তে বিচার বসাবা? 😂⚖️",
+      "🤣🔥 𝐒𝐀𝐉𝐔 𝐁𝐇𝐀𝐈 হাজির হলে নাটক বন্ধ! সবাই সোজা লাইনে! 🎬😎",
+      "🥹💌 বসকে এত মেনশন করো কেন? গোপনে ক্রাশ খাইছো নাকি? ঘটক পাঠাই? 😂💍",
+      "😈👀 𝐒𝐀𝐉𝐔 𝐁𝐇𝐀𝐈-কে মেনশন দিছো! এবার ভালো মানুষ সাজার অভিনয় শুরু করো! 🤣🎭",
+      "😂🚨 জরুরি ঘোষণা! কেউ একজন 𝐒𝐀𝐉𝐔 𝐁𝐇𝐀𝐈-কে খুঁজছে! পুরস্কার—এক প্লেট বিরিয়ানি! 🍗🤣",
+      "🫣💗 বসকে মেনশন দিছো, এবার রিপ্লাই দেখে হার্টবিট চেক করো! 😂💓",
+      "🤣👑 𝐒𝐀𝐉𝐔 𝐁𝐇𝐀𝐈 কি Google নাকি? কিছু হলেই মেনশন দিয়ে সার্চ করো! 🔎😂",
+      "😹💘 বসকে মেনশন তো করলা, এবার এক কাপ চা নিয়ে আসো! ☕👑",
+      "🐸😂 ওরে বাবা! 𝐒𝐀𝐉𝐔-কে ডাক পড়ছে! কে আবার GC-তে বিপদে পড়লা? 🚨🤣",
+      "😎🔥 বসকে মেনশন দেওয়া ফ্রি, কিন্তু বসের ভাব নেওয়া Premium! 💎😂",
+      "🙈💗 𝐒𝐀𝐉𝐔-কে এত ডাকাডাকি! মিস করো নাকি? সত্যি করে বলো! 🤭🤣",
+      "😂🫶 বস কি Customer Care? সব সমস্যায় মেনশন দাও কেন? 📞🤣",
+      "🥱👑 বস এখন বিজি আছে! দরকার হলে আগে সিরিয়াল নাও! 😂📝",
+      "🤣💗 𝐒𝐀𝐉𝐔-কে মেনশন! মনে হচ্ছে আজ GC-তে নতুন নাটক শুরু হবে! 🎬🍿"
+    ];
+
+    // 💕 PRIYA-কে মেনশন করলে
+    const PRIYA_REPLIES = [
+      "😂💗 আরে! 𝐏𝐑𝐈𝐘𝐀-কে মেনশন কেন? মনের কথা বলবা নাকি? 🤭💌",
+      "🙈💕 𝐏𝐑𝐈𝐘𝐀-কে ডাকছো! প্রেমের আবেদনপত্র সঙ্গে আনছো তো? 😂💍",
+      "🐸🤣 𝐏𝐑𝐈𝐘𝐀 কি Google নাকি? কিছু হলেই মেনশন দিয়ে খুঁজো! 🔎💗",
+      "😏💘 𝐏𝐑𝐈𝐘𝐀-কে মেনশন! ব্যাপারটা কিন্তু সন্দেহজনক! 👀😂",
+      "😂🌹 নামটা 𝐏𝐑𝐈𝐘𝐀, আর তোমার মেনশন দেখে মনে হয় কাহিনি আছে! 🤭💞",
+      "🫣💗 𝐏𝐑𝐈𝐘𝐀-কে এত ডাকাডাকি! ক্রাশের খবর GC-তে ছড়াবা? 😂💌",
+      "🤣🎬 𝐏𝐑𝐈𝐘𝐀-কে মেনশন দিয়ে নতুন নাটকের Trailer ছাড়লা নাকি? 🍿💗",
+      "🐸💕 মেনশন তো করলা, এবার চা-বিস্কুট নিয়ে অপেক্ষা করো! ☕😂",
+      "😹💘 𝐏𝐑𝐈𝐘𝐀-কে ডাকছো কেন? মন খারাপ, নাকি মন চুরি গেছে? 🥹🤣",
+      "🚨💗 ঘোষণা! GC-তে 𝐏𝐑𝐈𝐘𝐀-কে খোঁজা হচ্ছে! পুরস্কার এক প্লেট ফুচকা! 🌶️😂",
+      "😂🫶 𝐏𝐑𝐈𝐘𝐀-কে মেনশন করছো, রিপ্লাই না পেলে কান্না করো না! 🥹🤣",
+      "🤭🌸 𝐏𝐑𝐈𝐘𝐀-র নাম দেখেই বুঝি কারও হৃদয়ে Notification বাজে! 💓😂",
+      "😈💕 𝐏𝐑𝐈𝐘𝐀-কে ডাকছো! আগে বলো, বন্ধুত্ব নাকি অন্য কিছু? 👀🤣",
+      "🐸💌 𝐏𝐑𝐈𝐘𝐀-র ইনবক্সে যাওয়ার সাহস নাই, তাই GC-তে মেনশন? 😂📩",
+      "🤣💗 𝐏𝐑𝐈𝐘𝐀-কে মেনশন দিয়ে লাভ নাই, আগে নিজের সাহস বাড়াও! 😎🌹",
+      "😹🌷 𝐏𝐑𝐈𝐘𝐀-কে ডাক পড়ছে! সবাই চুপ, এখন কাহিনি জমবে! 🍿😂",
+      "🙈💞 𝐏𝐑𝐈𝐘𝐀-র নাম নিয়ে এত ব্যস্ত কেন? গোপন রহস্য ফাঁস করো! 🤣🔍",
+      "😂💐 মেনশন দেখে মনে হচ্ছে 𝐏𝐑𝐈𝐘𝐀-র কাছে বিশেষ আবেদন আছে! 📝💗",
+      "😏💕 𝐏𝐑𝐈𝐘𝐀-কে ডাকছো? মনে হচ্ছে কারও হৃদয় আজ Online! 💓🤣",
+      "🐸😂 𝐏𝐑𝐈𝐘𝐀-কে মেনশন করা হয়েছে! এবার ফুচকা খাওয়ানোর পালা! 🌶️💗"
+    ];
+
+    // 👑 SAJU + PRIYA দুজনকে মেনশন করলে
+    const BOTH_REPLIES = [
+      "😂👑 দুইজনকে একসঙ্গে মেনশন! ভাই, GC-তে কি আজ বিচার বসবে? ⚖️🐸",
+      "🚨🤣 𝐒𝐀𝐉𝐔 + 𝐏𝐑𝐈𝐘𝐀 একসঙ্গে! এত বড় কাহিনি কী ঘটছে? 🍿💗",
+      "😹🔥 দুইজনকেই ডাকছো! একজনের কাছে বিচার, আরেকজনের কাছে আবদার? 😂💌",
+      "🐸💗 ডাবল মেনশন! GC-তে কি নতুন সিনেমার শুটিং চলছে? 🎬🤣"
+    ];
+
+    let replies;
+
+    if (isSajuMentioned && isPriyaMentioned) {
+      replies = BOTH_REPLIES;
+    } else if (isSajuMentioned) {
+      replies = SAJU_REPLIES;
+    } else {
+      replies = PRIYA_REPLIES;
+    }
+
+    const randomReply =
+      replies[Math.floor(Math.random() * replies.length)];
+
+    return message.reply(randomReply);
+  }
 };
-
-const adminIDs = [
- "61591265887748",
- "61590785637035"
-];
-
-const IMG_URL = "https://drive.google.com/uc?export=download&id=1Yq4UpAPvdN4s1RFWZrl3x-HMm6u7idyV";
-
-module.exports.onChatBadol = async function (api, event) {
- const { threadID, messageID, senderID, mentions } = event;
- 
- if (senderID == api.getCurrentUserID()) return;
- if (!mentions || Object.keys(mentions).length === 0) return;
-
- const mentionedAdmin = Object.keys(mentions).find(id => adminIDs.includes(id));
- if (!mentionedAdmin) return;
-
- const funnyReplies = [
- "┌───────────────┐\n│ 🤫 BUSY 🤫 │\n└───────────────┘\nওনি এখন বিজি আছেন\nঅপ্রয়োজনে ডাকবেন না",
- "┌───────────────┐\n│ 😴 SLEEP 😴 │\n└───────────────┘\nবস এখন ঘুমোচ্ছেন\nপরে ট্রাই করেন",
- "┌───────────────┐\n│ 🍔 EATING 🍔 │\n└───────────────┘\nবস এখন নাস্তায় বিজি\nডিস্টার্ব করবেন না",
- "┌───────────────┐\n│ 🚀 SPACE 🚀 │\n└───────────────┘\nবস মঙ্গল গ্রহে গেছেন\nঅভিযানে বিজি",
- "┌───────────────┐\n│ 💸 BKASH 💸 │\n└───────────────┘\nবসকে ডাকতে ১ টাকা\nবিকাশ করুন আগে",
- "┌───────────────┐\n│ 🚫 BLOCK 🚫 │\n└───────────────┘\nবেশি ডাকলে ব্লক\nসাবধান হয়ে যান",
- "┌───────────────┐\n│ 💕 LOVE 💕 │\n└───────────────┘\nবস GF এর সাথে বিজি\nডিস্টার্ব করবেন না",
- "┌───────────────┐\n│ 🛁 BATH 🛁 │\n└───────────────┘\nবস বাথরুমে গান গায়\nবের হলে বলবোনি",
- "┌───────────────┐\n│ 😘 KISS 😘 │\n└───────────────┘\nঅ্যাডমিন ছুটিতে\nআমাকে একটা কিস দেন",
- "┌───────────────┐\n│ 😎 CUTE 😎 │\n└───────────────┘\nবস কিউটদের সাথে\nচ্যাট করছেন এখন",
- "┌───────────────┐\n│ 📄 QUEUE 📄 │\n└───────────────┘\nআপনার মেনশন জমা\nসিরিয়াল আসলে পাবেন",
- "┌───────────────┐\n│ 🧐 POWER 🧐 │\n└───────────────┘\nআইডি যার পাওয়ার তার\nমেনশন দিলেই কি হয়?",
- "┌───────────────┐\n│ 🎮 GAME 🎮 │\n└───────────────┘\nবস র‍্যাঙ্ক ম্যাচ খেলছে\nএখন ডাকবেন না",
- "┌───────────────┐\n│ 💼 WORK 💼 │\n└───────────────┘\nবস অফিস মিটিং এ\nখুব ইম্পর্ট্যান্ট কাজ",
- "┌───────────────┐\n│ 🛒 SHOP 🛒 │\n└───────────────┘\nবস বাজারে গেছেন\n১ ঘন্টা পর ডাকুন",
- "┌───────────────┐\n│ 📱 NET 📱 │\n└───────────────┘\nবসের নেট স্লো\nমেসেজ যাচ্ছে না",
- "┌───────────────┐\n│ 🔋 DEAD 🔋 │\n└───────────────┘\nবসের ফোন বন্ধ\nচার্জ শেষ",
- "┌───────────────┐\n│ 🎬 MOVIE 🎬 │\n└───────────────┘\nবস মুভি দেখতেছে\nস্পয়েল করবেন না",
- "┌───────────────┐\n│ 🏆 PUBG 🏆 │\n└───────────────┘\nবস পাবজি লবিতে\nর‍্যাঙ্ক পুশ করছে",
- "┌───────────────┐\n│ 💤 AFK 💤 │\n└───────────────┘\nবস এখন AFK\nমেসেজ রেখে যান",
- "┌───────────────┐\n│ 👻 GHOST 👻 │\n└───────────────┘\nবস ভূত হয়ে গেছে\nইনভিজিবল মোড অন",
- "┌───────────────┐\n│ 🎓 STUDY 🎓 │\n└───────────────┘\nবস পড়াশোনা করছে\nকাল পরীক্ষা",
- "┌───────────────┐\n│ 🛠️ FIX 🛠️ │\n└───────────────┘\nবস বাগ ফিক্স করছে\nকোডিং চলতেছে",
- "┌───────────────┐\n│ 🌙 PRAY 🌙 │\n└───────────────┘\nবস নামাজ পড়তেছে\nএখন ডিস্টার্ব না",
- "┌───────────────┐\n│ 🤡 JOKE 🤡 │\n└───────────────┘\nফালতু মেনশন দিয়া\nসময় নষ্ট করবেন না",
- "┌───────────────┐\n│ 💀 OFFLINE 💀 │\n└───────────────┘\nবস বর্তমানে কবরে\nশান্তিতে ঘুমাচ্ছে",
- "┌───────────────┐\n│ 💸 BROKE 💸 │\n└───────────────┘\nবসের পকেটে টাকা নাই\nতাই কথা বলছে না",
- "┌───────────────┐\n│ 📵 DO NOT DISTURB 📵 │\n└───────────────┘\nডিএনডি মোড অন\nপরের বছর কথা হবে",
- "┌───────────────┐\n│ ✈️ TOUR ✈️ │\n└───────────────┘\nবস কক্সবাজার গেছে\nঘুরে এসে রিপ্লাই দিব",
- "┌───────────────┐\n│ 🤫 SHH 🤫 │\n└───────────────┘\nবস সিক্রেট মিশনে\nপ্লিজ ডিস্টার্ব করবেন না"
- ];
-
- const selectedMsg = funnyReplies[Math.floor(Math.random() * funnyReplies.length)];
- const randomMsg = `${selectedMsg}\n\n[ BADOL-BOT-V5 ]`;
- 
- const cacheDir = path.join(__dirname, "../../cache");
- if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir, { recursive: true });
- 
- const imgPath = path.join(cacheDir, `admin_mention_${Date.now()}.jpg`);
- 
- try {
- const imgData = await axios.get(IMG_URL, { 
- responseType: 'arraybuffer',
- timeout: 5000,
- headers: { 'User-Agent': 'Mozilla/5.0' }
- }).then(res => res.data);
- 
- fs.writeFileSync(imgPath, imgData);
- 
- await api.sendMessage({
- body: randomMsg,
- attachment: fs.createReadStream(imgPath)
- }, threadID, messageID);
- 
- setTimeout(() => {
- if (fs.existsSync(imgPath)) {
- try { fs.unlinkSync(imgPath); } catch (e) {}
- }
- }, 5000);
- 
- } catch (e) {
- await api.sendMessage(randomMsg, threadID, messageID);
- }
-};
-
-module.exports.onStartBadol = async function () {};
