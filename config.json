@@ -1,26 +1,47 @@
 {
   "OWNER_LOCK": {
-    "ID": "61590785637035",
-    "NAME": "MOHAMMAD BADOL"
+    "ENABLED": true,
+    "NAME": "MOHAMMAD BADOL",
+    "ID": "61591265887748",
+    "NOTICE": "ওনার ইনফো চেঞ্জ করো না। বট চলবে না।"
   },
   "BOT_INFO": {
+    "NAME": "𝄞⋆⃝🧚‍★彡😈_-𝐻𝑅𝑅𝑅_𝐵𝑂𝑇_😈彡★🧚‍⋆⃝𝄞",
     "PREFIX": ".",
-    "BOT_NAME": "★彡😈_SAJU-HRRR-BOT_😈彡★"
+    "VERSION": "5.2.1",
+    "OWNER": "★彡[sᴀᴊᴜ_ɪsʟᴀᴍ]彡★"
   },
   "ADMIN_SYSTEM": {
     "ADMINS": ["100070417483483"],
     "ADMIN_ONLY_MODE": true,
-    "ADMIN_ONLY_MSG": "⚠️ বট এখন এডমিন অনলি মোডে আছে।"
+    "ADMIN_ONLY_MSG": "😈_𝑇𝐻𝐸𝑅𝐸_𝐼𝑆_𝐴𝐷𝑀𝐼𝑁_𝑂𝑁𝐿𝑌_𝑂𝑁_𝐵𝑂𝑆𝑆_😈"
   },
   "APPROVAL_SYSTEM": {
     "ENABLED": true,
     "APPROVED_THREADS": [],
     "PENDING_THREADS": [],
-    "PENDING_MSG": "❌ গ্রুপটি এখনো অ্যাপ্রুভ হয়নি। ওনারের সাথে যোগাযোগ করুন।",
-    "NEW_GROUP_MSG": "🛑 নতুন গ্রুপ ডিটেক্টেড। ThreadID: {threadID}"
+    "PENDING_MSG": "━━━━━━━━━━━━━━━━━━━━━━\n   ⚠️ অনুমতি নেই ⚠️\n━━━━━━━━━━━━━━━━━━━━━━\n\nএই গ্রুপটি এখনো বট ব্যবহারের অনুমতি পায়নি।\n\n👑 ওনার: MOHAMMAD BADOL\n🔗 এডমিনের সাথে যোগাযোগ: https://m.me/B4D9L999\n\nদয়া করে ওনারের অনুমতির জন্য অপেক্ষা করুন।\n━━━━━━━━━━━━━━━━━━━━━━",
+    "NEW_GROUP_MSG": "━━━━━━━━━━━━━━━━━━━━━━\n    🎉 সবাইকে হ্যালো! 🎉\n━━━━━━━━━━━━━━━━━━━━━━\n\nআমাকে গ্রুপে এড করার জন্য ধন্যবাদ! ❤️\n\n⚠️ এই গ্রুপটি এখনো অনুমোদনের অপেক্ষায় আছে।\n\n🆔 গ্রুপ আইডি: {threadID}\n🔗 এডমিন: https://m.me/B4D9L999\n\nওনার অনুমোদন দিলে সব কমান্ড ইউজ করতে পারবেন।\n━━━━━━━━━━━━━━━━━━━━━━",
+    "AUTO_LEAVE_UNAPPROVED": false,
+    "LEAVE_DELAY": 604800
   },
   "ACCESS_CONTROL": {
     "BANNED_USERS": [],
-    "BANNED_THREADS": []
+    "BANNED_THREADS": [],
+    "BAN_MSG": "━━━━━━━━━━━━━━━━━━━━━━\n   ⛔ আপনি ব্যান ⛔\n━━━━━━━━━━━━━━━━━━━━━━\n\nআপনাকে বট ব্যবহার থেকে স্থায়ীভাবে ব্যান করা হয়েছে।\n\n🔗 প্রশ্ন থাকলে যোগাযোগ: https://m.me/B4D9L999\n━━━━━━━━━━━━━━━━━━━━━━"
+  },
+  "BEHAVIOR": {
+    "ANTI_OUT": false,
+    "ANTI_UNSEND": true,
+    "SELF_LISTEN": false
+  },
+  "LOGGING": {
+    "LOG_CHAT": true,
+    "LOG_CMD": true,
+    "LOG_ERROR": true
+  },
+  "API_KEYS": {
+    "OPENAI": "",
+    "GEMINI": "AQ.Ab8RN6Ir5MxyjOIRj2XfKMuHCkZ1rD7OdxNsADj5SAhFLgMTqw"
   }
 }
