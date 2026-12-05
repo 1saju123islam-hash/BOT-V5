@@ -1,59 +1,53 @@
-const axios = require("axios");
-
 module.exports = {
     config: {
         name: "fork",
-        aliases: ["botlink", "botlink"],
-        credit: "MOHAMMAD BADOL",
+        aliases: ["repo", "source", "github"],
+        version: "1.0.0",
+        author: "SAJU_ISLAM",
+        countDown: 5,
         role: 0,
-        prefix: true,
-        cooldown: 5,
-        description: "public bot setup"
+        shortDescription: "Dark Horror Bot Information",
+        longDescription: "HRRR_BOT_S Horror Information System",
+        category: "INFO",
+        guide: "{pn}"
     },
 
-    onStartBadol: async (api, event, args) => {
-        const { threadID, messageID } = event;
-        const imageURL = "https://lh3.googleusercontent.com/d/1k6GbMiM2fkM_IUWAMDRjauWAJmTScTV6";
-        const imageStream = (await axios.get(imageURL, { responseType: "stream" })).data;
+    onStart: async function ({ api, event }) {
+        const videoLink = "https://files.catbox.moe/uf2j1w.mp4";
 
-        if (args[0] === "help") {
-            const helpMsg = 
-                `╭═══ 𝐁𝐀𝐃𝐎𝐋-𝐁𝐎𝐓-𝐕𝟓 ═══╮\n` +
-                `│🛡DEV: MOHAMMAD BADOL🛡️\n` +
-                `╰═════════════════════╯\n` +
-                `│ 📈 স্ট্যাটাস: পাবলিক বট (Public Bot)\n` +
-                `│ 📊 মোট কমান্ড: 60+\n` +
-                `│ ⚙️ সিস্টেম: প্রফেশনাল & প্রিমিয়াম\n` +
-                `├─────────────────────┤\n` +
-                `│ 🛠️ **সেটআপ নিয়মাবলী:**\n` +
-                `│ ১. গিটহাব থেকে 'Fork' করুন।\n` +
-                `│ ২. 'BADOL-Appstate.json' এ কুকি দিন।\n` +
-                `│ ৩. 'config.json' এ এডমিন আইডি দিন।\n` +
-                `│ ৪. রান করুন: 'npm install' > 'npm start'\n` +
-                `├─────────────────────┤\n` +
-                `│ 🆘 **হেল্প বা সাপোর্ট:**\n` +
-                `│ কোনো এরর বা ফিচার বুঝতে সমস্যা হলে:\n` +
-                `│ লিখুন: /call [আপনার সমস্যার বিস্তারিত]\n` +
-                `├─────────────────────┤\n` +
-                `│ 🔗 গিটহাব লিঙ্ক (পাবলিক):\n` +
-                `│ https://github.com/MOHAMMAD-BADOL/BADOL-BOT-V5-\n` +
-                `╰═════════════════════╯`;
-            return api.sendMessage({ body: helpMsg, attachment: imageStream }, threadID, messageID);
-        }
+        const message =
+`╔════════════════════════════╗
+       ☠️ 𝐖𝐄𝐋𝐂𝐎𝐌𝐄 𝐓𝐎 𝐇𝐄𝐋𝐋 ☠️
+╚════════════════════════════╝
 
-        const msg = 
-            `┏━━━━━━━━━━━━━━━━━┓\n` +
-            `   🚀 𝐁𝐀𝐃𝐎𝐋-𝐁𝐎𝐓-𝐕𝟓\n` +
-            `┗━━━━━━━━━━━━━━━━━┛\n\n` +
-            `✅ **BADOL-BOT-V5 | PUBLIC LINK!**\n\n` +
-            `📌 এই বটটি একটি পাবলিক প্রজেক্ট। বর্তমান কমান্ড সংখ্যা: 60+। আপনাদের সাপোর্টে সামনে আরও নতুন ফিচার আসবে।\n\n` +
-            `🆘 কোনো সমস্যায় ওনারের সাথে যোগাযোগ করতে লিখুন:\n` +
-            `👉 /call [আপনার সমস্যার বিস্তারিত]\n\n` +
-            `🔗 আমাদের গিটহাব লিঙ্ক:\n` +
-            `https://github.com/MOHAMMAD-BADOL/BADOL-BOT-V5-\n\n` +
-            `💡 বিস্তারিত সেটআপ গাইড দেখতে টাইপ করুন:\n` +
-            `👉 /fork help`;
+👹 𝐁𝐎𝐓 𝐍𝐀𝐌𝐄 : HRRR_BOT_S
+🩸 𝐂𝐑𝐄𝐀𝐓𝐎𝐑 : SAJU_ISLAM
+⚰️ 𝐒𝐓𝐘𝐋𝐄 : DARK HORROR
 
-        return api.sendMessage({ body: msg, attachment: imageStream }, threadID, messageID);
+━━━━━━━━━━━━━━━━━━━━━━
+
+𖤐 𝐄𝐍𝐓𝐄𝐑 𝐓𝐇𝐄 𝐃𝐀𝐑𝐊𝐍𝐄𝐒𝐒 𖤐
+
+☠️ এই Bot শুধু একটি Bot নয়,
+এটি অন্ধকার জগতের এক ভয়ংকর নাম!
+
+🩸 𝐂𝐎𝐍𝐓𝐀𝐂𝐓:
+📞 8801863098227
+
+━━━━━━━━━━━━━━━━━━━━━━
+      ⚰️ 𝐇𝐑𝐑𝐑_𝐁𝐎𝐓_𝐒 ⚰️`;
+
+        return api.sendMessage(
+            {
+                body: message,
+                attachment: null
+            },
+            event.threadID,
+            event.messageID
+        ).then(() => {
+            if (videoLink !== "VIDEO_LINK_HERE") {
+                return api.sendMessage(videoLink, event.threadID);
+            }
+        });
     }
 };
