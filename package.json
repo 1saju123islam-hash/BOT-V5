@@ -4,7 +4,7 @@
   "description": "BADOL-BOT V5 - Updated for Node 24",
   "main": "index.js",
   "engines": {
-    "node": ">=18.0.0",
+    "node": "20.18.0",
     "npm": ">=10.0.0"
   },
   "scripts": {
