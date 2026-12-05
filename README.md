@@ -1,324 +1,233 @@
-
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=35&pause=1000&color=FF006E&center=true&vCenter=true&width=600&lines=%F0%9F%8E%BB%E2%8C%9A%EF%B8%8F%E2%83%A3%F0%9F%A7%A4%E2%80%8D++%F0%9D%92%AC%F0%9F%91%BD%F0%9D%93%87%F0%9D%92%AA%F0%9D%93%81-%F0%9D%91%A9%F0%9D%91%B6%F0%9D%91%A1++%F0%9F%A7%A4%E2%80%8D%E2%83%A3%E2%8C%9A%EF%B8%8F%F0%9F%8E%BB;VERSION+5.0.0-VIP;DEVELOPED+BY+MOHAMMAD+BADOL;POWERFUL+MESSENGER+BOT" alt="Typing SVG" />
+  <img src="https://files.catbox.moe/2tj87o.gif" alt="SAJU-HRRR-BOT" width="100%">
 </p>
 
-<p align="center">
-<img src="https://capsule-render.vercel.app/render?type=waving&color=FF006E&height=200&section=header&text=MOHAMMAD%20BADOL&fontSize=70&animation=fadeIn&fontAlignY=35" alt="Header" />
-</p>
+<h1 align="center">💀 SAJU-HRRR-BOT</h1>
+
+<p align="center">হরর থিমের একটি মেসেঞ্জার গ্রুপ চ্যাট বট।</p>
+
+---
 
 <p align="center">
-  <img src="https://lh3.googleusercontent.com/d/1lf3TVYxwMsDZqByetetgtPf3mlBFcWMB" width="100%" style="border-radius: 15px;" alt="BADOL BOT V5 Image">
-</p>
-
-<p align="center">
-<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
-</p>
-
-<p align="center">
-  <a href="https://www.facebook.com/B4D9L00" target="_blank">
-    <img src="https://img.shields.io/badge/FACEBOOK-OWNER-blue?style=for-the-badge&logo=facebook" alt="Facebook">
-  </a>
-  <a href="https://wa.me/+8801782721761" target="_blank">
-    <img src="https://img.shields.io/badge/WHATSAPP-CONTACT-green?style=for-the-badge&logo=whatsapp" alt="WhatsApp">
-  </a>
-  <a href="https://t.me/B4D9L_007" target="_blank">
-    <img src="https://img.shields.io/badge/TELEGRAM-CONTACT-blue?style=for-the-badge&logo=telegram" alt="Telegram">
-  </a>
+  <img src="https://files.catbox.moe/jup1pw.png" alt="Saju" width="220">
 </p>
 
 ---
 
-# 𝄞⋆⃝🧚‍ <b>BADOL-BOT V5 ULTIMATE</b> 🧚‍⋆⃝𝄞
+## 👤 ওনার তথ্য
 
-**STFCA + Node.js 20.x** দিয়ে তৈরি Facebook Messenger এর জন্য সবচেয়ে ফাস্ট, সিকিউরড আর অ্যাডভান্সড গ্রুপ ম্যানেজমেন্ট বট।
+| বিষয় | মান |
+|---|---|
+| নাম | M̳D̳_̳S̳A̳J̳U̳_̳I̳S̳L̳A̳M̳ |
+| বটের নাম | SAJU-HRRR-BOT |
+| ফেসবুক | [facebook.com/saju.prince.35380399](https://www.facebook.com/saju.prince.35380399) |
+| প্রিফিক্স | `+` (বদলাতে চাইলে `config.json`-এর `prefix`) |
+
+### 📞 যোগাযোগ
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-5.0.0--VIP-FF006E?style=flat-square" alt="Version">
-  <img src="https://img.shields.io/badge/Node-20.x-green?style=flat-square" alt="Node">
-  <img src="https://img.shields.io/badge/Owner-MOHAMMAD%20BADOL-blue?style=flat-square" alt="Owner">
-  <img src="https://img.shields.io/badge/Process%20Manager-PM2-orange?style=flat-square" alt="PM2">
-  <img src="https://img.shields.io/badge/Core-STFCA-purple?style=flat-square" alt="STFCA">
+  <a href="https://wa.me/qr/VTLBHG2IKAZFG1">
+    <img src="https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp">
+  </a>
+  <a href="https://t.me/Saju_404">
+    <img src="https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram">
+  </a>
+  <a href="https://www.facebook.com/saju.prince.35380399">
+    <img src="https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook">
+  </a>
+  <a href="https://m.me/saju.prince.35380399">
+    <img src="https://img.shields.io/badge/Messenger-0084FF?style=for-the-badge&logo=messenger&logoColor=white" alt="Messenger">
+  </a>
+  <img src="https://img.shields.io/badge/IMO-imoid__sqj8aBi4n5-0091FF?style=for-the-badge" alt="IMO">
 </p>
 
----
+| অ্যাপ | তথ্য |
+|---|---|
+| 💬 WhatsApp | [চ্যাট করুন](https://wa.me/qr/VTLBHG2IKAZFG1) |
+| ✈️ Telegram | [@Saju_404](https://t.me/Saju_404) |
+| 📘 Facebook | [saju.prince.35380399](https://www.facebook.com/saju.prince.35380399) |
+| 📨 Messenger | [মেসেজ করুন](https://m.me/saju.prince.35380399) |
+| 📞 IMO | `imoid_sqj8aBi4n5` |
 
-## 🌟 Key Features & Updates
-
-*   🔒 **Hardcoded Owner Lock:** `config.json` অথবা কোর ফাইলে `OWNER_LOCK` পরিবর্তন করলে বট সাথে সাথে শাটডাউন হয়ে যাবে। ১০০% টেম্পার-প্রুফ সিকিউরিটি।
-*   📡 **Remote Ban System:** GitHub রিপোজিটরি (`owner_ban.json`) থেকে রিমোটলি যেকোনো স্প্যামার ইউজারকে লাইভ ব্যান করার অ্যাডভান্সড মেকানিজম।
-*   ⚡ **STFCA Login System:** কাস্টম মডিউল `stfca` দিয়ে আল্ট্রা-ফাস্ট লগইন এবং স্টেবল MQTT লিসেনার।
-*   🔄 **PM2 Restart System:** রিস্টার্ট কমান্ড দিলে বট আগের মেসেজ ডিলিট করে নিখুঁতভাবে রিস্টার্ট নেয় এবং কত সেকেন্ড সময় লেগেছে তার সাকসেস নোটিশ ওনার বক্সে বা গ্রুপে পাঠায়।
-*   🎨 **Canvas 3.2.0 Support:** Node 20 এ `canvas@3.2.0` ফুল সাপোর্টেড। Rank, Welcome, Profile কাস্টমাইজেশন এখন কোনো ক্র্যাশ ছাড়াই স্মুথলি কাজ করে।
-*   🛡️ **Advanced Credit Lock:** প্রতিটি কমান্ড ফাইলে `credit: "MOHAMMAD BADOL"` থাকা বাধ্যতামূলক। ক্রেডিট চেঞ্জ বা রিমুভ করলে সিকিউরিটি অ্যালার্টের কারণে কমান্ড লোড হবে না।
-*   📊 **High-Speed Map Lookup:** ওল্ড লুপ আর্কিটেকচার বাদ দিয়ে ডাইরেক্ট `Map.get()` মেথড ব্যবহার করা হয়েছে, যা মেমোরি লিক কমায় এবং পারফরম্যান্স বুস্ট করে।
-*   ✅ **Approval System:** আন-অ্যাপ্রুভড গ্রুপে বট কোনো রেসপন্স করবে না। নতুন গ্রুপে অ্যাড করা হলে অটোমেটিক্যালি `PENDING_THREADS` লিস্টে ডাটা চলে যাবে।
-*   🚫 **Flexible Access Control:** ইউজার আইডি এবং থ্রেড আইডি (গ্রুপ) আলাদাভাবে ব্যান করার ফুল কন্ট্রোল।
-*   💬 **Smart Message Cache:** র‍্যাম বা মেমোরির ওপর চাপ কমাতে মেসেজ ক্যাশ লাইফটাইম ১০ মিনিট থেকে কমিয়ে ৫ মিনিটে (৩০০০০০ms) অপ্টিমাইজ করা হয়েছে।
+> IMO-র কোনো সাধারণ প্রোফাইল লিংক নেই, তাই ওটা ক্লিক না হয়ে শুধু আইডি দেখাবে।
 
 ---
 
-## 📂 Project Structure
+## ⚠️ সতর্কতা
 
-```text
-BADOL-BOT-V5/
-├── BADOL-Main/          
-│   ├── badol.js         # কোর ইঞ্জিন - কমান্ড/ইভেন্ট লোডার, রিমোট ব্যান ও মেইন লজিক
-│   └── logger.js        # কাস্টম টার্মিনাল লগার + অটো ব্যানার সিস্টেম
-├── MCS/                 
-│   ├── Commands/        # আপনার তৈরি করা সব কমান্ড ফাইল (.js)
-│   └── Events/          # সব ইভেন্ট এবং নোটিফিকেশন ফাইল (.js)
-├── BADOL-Appstate.json  # ফেসবুক সেশন কুজি/অ্যাপস্টেট ফাইল
-├── config.json          # মূল কনফিগারেশন - Prefix, Admin, Ban, Approval
-├── index.js             # বুটস্ট্র্যাপার ফাইল - লগইন এবং সুরক্ষিত রান হ্যান্ডেল করে
-└── package.json         # ডিপেন্ডেন্সি স্ক্রিপ্ট ও PM2 কনফিগ
+> ⚠️ **সতর্কতা:** এই বট ফেসবুকের আনঅফিশিয়াল পদ্ধতিতে (কুকি/appstate দিয়ে লগইন) চলে। এটা Meta-র নিয়মের বাইরে, তাই অ্যাকাউন্ট সাসপেন্ড বা ব্যান হওয়ার ঝুঁকি **সবসময় থাকে**। কেউ ১০০% নিরাপত্তার নিশ্চয়তা দিতে পারে না। **কখনো নিজের মেইন আইডি দিয়ে চালাবেন না।**
+
+---
+
+## ✨ ফিচার
+
+- 🩸 হরর থিমের মেসেজ ও help মেনু
+- 🔒 ডিফল্টে **সব কমান্ড শুধু অ্যাডমিনের**
+- 🌐 শুধু `bby` কমান্ড সবাই ব্যবহার করতে পারে
+- 🗑️ বটের মেসেজে কেউ রিয়্যাক্ট দিলে সেই মেসেজ ডিলিট (unsend) হয়
+- 🛡️ অ্যান্টি-স্প্যাম: রিপ্লাই delay, cooldown, মিনিটে কমান্ড লিমিট
+- 🚫 `eval` ও `shell` কমান্ড বন্ধ (পাবলিক বটের জন্য নিরাপদ)
+
+---
+
+## 📁 ফোল্ডার স্ট্রাকচার
 
 ```
-## ⚙️ Configuration Setup
-আপনার config.json ফাইলটির আইডিয়াল ফরম্যাট নিচে দেওয়া হলো:
-```json
-{
-  "OWNER_LOCK": {
-    "ID": "61590785637035",
-    "NAME": "MOHAMMAD BADOL"
-  },
-  "BOT_INFO": {
-    "PREFIX": "!",
-    "BOT_NAME": "BADOL-BOT-V5"
-  },
-  "ADMIN_SYSTEM": {
-    "ADMINS": ["61590785637035"],
-    "ADMIN_ONLY_MODE": false,
-    "ADMIN_ONLY_MSG": "⚠️ বট এখন এডমিন অনলি মোডে আছে।"
-  },
-  "APPROVAL_SYSTEM": {
-    "ENABLED": true,
-    "APPROVED_THREADS": [],
-    "PENDING_THREADS": [],
-    "PENDING_MSG": "❌ গ্রুপটি এখনো অ্যাপ্রুভ হয়নি। ওনারের সাথে যোগাযোগ করুন।",
-    "NEW_GROUP_MSG": "🛑 নতুন গ্রুপ ডিটেক্টেড। ThreadID: {threadID}"
-  },
-  "ACCESS_CONTROL": {
-    "BANNED_USERS": [],
-    "BANNED_THREADS": []
-  }
-}
-
+saju-hrrr-bot/
+├── config.json      ← বটের সব সেটিং (তৈরি আছে)
+├── .env.example     ← গোপন তথ্যের নমুনা (তৈরি আছে)
+├── .gitignore       ← গোপন ফাইল আটকানোর তালিকা (তৈরি আছে)
+├── README.md        ← এই ফাইল
+├── account.json     ← ফেসবুক কুকি (আপনি বানাবেন, কাউকে দেবেন না)
+├── .env             ← আপনার নিজের গোপন মান (আপনি বানাবেন)
+├── index.js         ← মূল ফাইল: লগইন, কমান্ড লোডার, পারমিশন, সেফটি (তৈরি আছে)
+├── package.json     ← প্যাকেজের তালিকা (তৈরি আছে)
+├── commands/
+│   └── bby.js       ← পাবলিক কমান্ড (পরের ধাপে বানানো হবে)
+├── data/            ← ডেটাবেস (নিজে তৈরি হবে)
+└── logs/            ← লগ (নিজে তৈরি হবে)
 ```
-> ⚠️ **CRITICAL WARNING:** OWNER_LOCK.ID আর OWNER_LOCK.NAME পরিবর্তন করবেন না। এটি পরিবর্তন করলে কোর সিকিউরিটি সিস্টেম বট রান হতে দেবে না।
-> 
-## 🚀 Installation & Run Guide
-### 💻 Local Hosting / VPS
+
+---
+
+## 🧰 যা যা লাগবে
+
+1. **Node.js 18 বা তার উপরে**
+2. বটের জন্য **আলাদা একটা ফেসবুক অ্যাকাউন্ট** (2FA চালু)
+3. কম্পিউটার/VPS/হোস্টিং, যেখানে বট সবসময় চালু থাকবে
+4. ব্রাউজারে **Cookie-Editor** এক্সটেনশন (কুকি নেওয়ার জন্য)
+
+---
+
+## 🚀 সেটআপ (ধাপে ধাপে)
+
+**১. ফোল্ডারে ঢুকুন ও প্যাকেজ ইনস্টল করুন**
 ```bash
-# ১. রিপোজিটরি ক্লোন করুন
-git clone [https://github.com/BADOL-BOT/BADOL-BOT-V5.git](https://github.com/BADOL-BOT/BADOL-BOT-V5.git)
-cd BADOL-BOT-V5
-
-# ২. ডিপেন্ডেন্সি প্যাকেজ ইন্সটল করুন
+cd saju-hrrr-bot
 npm install
-
-# ৩. AppState সেট করুন
-# 'BADOL-Appstate.json' ফাইলটি রুট ডিরেক্টরিতে তৈরি করে ফেসবুক কুকি পেস্ট করুন
-
-# ৪. PM2 গ্লোবালি ইন্সটল করুন (যদি না থাকে)
-npm install pm2 -g
-
-# ৫. PM2 দিয়ে বট ব্যাকগ্রাউন্ডে চালু করুন
-pm2 start index.js --name "BADOL-BOT-V5"
-
-# ৬. লাইভ লগ দেখার জন্য
-pm2 logs BADOL-BOT-V5
-
-```
-> 💡 **নোট:** বট শতভাগ ক্র্যাশ-প্রুফ রাখতে এবং ইন-চ্যাট রিস্টার্ট নোটিফিকেশনシステム সক্রিয় রাখতে **PM2** ব্যবহার করা বাধ্যতামূলক।
-> 
-## 🛠️ Command Creation Guide
-নতুন কমান্ড এবং ইভেন্ট যোগ করার জন্য নিচের ফাইল স্ট্রাকচার এবং মডিউল এক্সপোর্ট ফলো করুন:
- * কমান্ড পাথ: MCS/Commands/help.js
- * ইভেন্ট পাথ: MCS/Events/welcome.js
-```javascript
-/**
- * ══════════════════════════════════
- * 👑 BADOL-BOT-V5 ULTIMATE ECOSYSTEM
- * 🚀 ARCHITECTURE: FULL-COMPATIBLE HARDCODED MASTER COMPONENT
- * 👤 CREATOR: MOHAMMAD BADOL [AUTHOR LOCK SECURED]
- * ═══════════════════════════════════
- */
-
-module.exports.config = {
-    name: "example",
-    aliases: ["ex", "demo"],
-    version: "2.0.0",
-    credit: "MOHAMMAD BADOL",
-    role: 0,
-    prefix: true,
-    cooldown: 5,
-    description: "Ultimate optimized multi-purpose component structure",
-    category: "utility"
-};
-
-// ━━ [ ⏳ LIFECYCLE: INITIALIZATION ] ━━━━━━━━━━━━━━━━━━━━━━━━━━
-module.exports.onLoad = async function ({ api }) {
-    console.log("» [BADOL-BOT] Engine core synchronization successful.");
-};
-
-// ━━ [ 🚀 CORE: EXECUTIVE COMMAND ] ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-module.exports.onStart = async function (api, event, args) {
-    try {
-        const { threadID, messageID, senderID } = event;
-        const input = args.join(" ");
-
-        if (!input) {
-            return api.sendMessage("⚡ Please provide validation text after the execution handle.", threadID, messageID);
-        }
-
-        return api.sendMessage(`✨ Runtime Response -> User: ${senderID}\n📝 Data: ${input}`, threadID, messageID);
-    } catch (error) {
-        return api.sendMessage(`❌ [ENGINE SYSTEM ERROR]: ${error.message}`, event.threadID);
-    }
-};
-
-// ━━ [ 🔔 EVENT: DETECTOR HANDLER ] ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-module.exports.onEvent = async function (api, event) {
-    try {
-        const { threadID, logMessageType } = event;
-
-        if (logMessageType === "log:subscribe") {
-            return api.sendMessage("⚡ System Alert: New participant authorized and synced inside thread environment.", threadID);
-        }
-        if (logMessageType === "log:unsubscribe") {
-            return api.sendMessage("⚡ System Alert: Participant session terminated from the group context.", threadID);
-        }
-    } catch (error) {
-        console.error("Event Runtime Failure:", error);
-    }
-};
-
-// ━━ [ 💬 ROUTER: INTERACTION CHAT ] ━━━━━━━━━━━━━━━━━━━━━━━━━━━
-module.exports.onChat = async function (api, event) {
-    try {
-        const { threadID, messageID, body } = event;
-
-        if (body && body.toLowerCase() === "ping") {
-            return api.sendMessage("⚡ Pong! System channel active.", threadID, messageID);
-        }
-    } catch (error) {
-        console.error("Chat Router Error:", error);
-    }
-};
-
-// ━━ [ 🔄 INTERACT: RESPONSE TRACKER ] ━━━━━━━━━━━━━━━━━━━━━━━━━
-module.exports.onReply = async function (api, event, cache) {
-    try {
-        const { threadID, messageID, body } = event;
-        return api.sendMessage(`🔄 Session Data Logged: "${body}"`, threadID, messageID);
-    } catch (error) {
-        console.error("Reply Stream Error:", error);
-    }
-};
-
-// ━━ [ ❤️ REACTOR: EMOTION SYNCER ] ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-module.exports.onReaction = async function (api, event) {
-    try {
-        const { threadID, messageID, reaction } = event;
-        return api.sendMessage(`🎭 Reaction Hook Captured: ${reaction}`, threadID, messageID);
-    } catch (error) {
-        console.error("Reaction Sync Error:", error);
-    }
-};
-
-```
-## 👤 Developer & Owner Information
- * **Developer:** MOHAMMAD BADOL
- * **Profession:** Telegram & Messenger Bot Expert (5+ Years Experience)
- * **Base:** Dhaka, Bangladesh
- * **GitHub:** @mohammadbadol
-## 📝 License & Credit
- * **Developer:** Mohammad Badol
- * **Project Name:** BADOL-BOT-V5 ULTIMATE
- * **Copyright:** © 2026 BADOL-BOT-V5 PROJECT. All rights reserved.
-⚠️ এই বটের কোর ইঞ্জিন এবং লজিক কপিরাইট প্রটেক্টেড। credit: "MOHAMMAD BADOL" ব্যতিরেকে কোনো এক্সটার্নাল কমান্ড ফাইল লোড হবে না।
-## ⚠ Disclaimer
-এই বটটি শুধুমাত্র শিক্ষা এবং বিনোদনের উদ্দেশ্যে তৈরি। কোনো প্রকার পলিসি ভায়োলেশন বা অবৈধ কাজে এটি ব্যবহার করা হলে ডেভেলপার কোনোভাবেই দায়ী থাকবে না।
-⭐ **If you like this project, don't forget to give it a star!**
-<p align="center">
-<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
-</p>
 ```
 
+**২. `.env` বানান**
+```bash
+cp .env.example .env
+```
+তারপর `.env` খুলে নিজের মান বসান:
+```
+FB_APPSTATE_PATH=./account.json
+BOT_ADMIN_UID=আপনার_ফেসবুক_UID
 ```
 
+**৩. `config.json` এডিট করুন** (নিচে বিস্তারিত আছে)
 
+**৪. কুকি বসান** (নিচে "কুকি কীভাবে নেবেন" দেখুন)
 
-
-
-
-
----
-
-## 🚀 হোস্টিং সিস্টেম — ৩টি উপায়ে বট চালানো যাবে
-
-### পদ্ধতি ১: Katabump (আগের মতো)
-```
-১. Katabump-এ repo import করো
-২. BADOL-Appstate.json আপডেট করো
-৩. বট চালু করো — আগের মতোই কাজ করবে
-```
-
-### পদ্ধতি ২: GitHub Actions
-```
-১. এই repo-টি তোমার GitHub-এ fork/push করো
-২. BADOL-Appstate.json GitHub Secrets-এ রাখো
-৩. Workflow file (.github/workflows/) দিয়ে বট চলবে
-```
-
-### পদ্ধতি ৩: Render (নতুন) ✅
-```
-১. GitHub-এ repo push করো
-২. render.com → New Web Service → GitHub repo connect করো
-৩. Build Command: npm install
-   Start Command: node index.js
-৪. Environment Variables:
-   NODE_ENV = production
-   TZ = Asia/Dhaka
-৫. Deploy করো — বট চলবে!
-৬. UptimeRobot দিয়ে /ping URL monitor করো (free plan sleep এ যাবে না)
+**৫. বট চালু করুন**
+```bash
+node index.js
 ```
 
 ---
 
-## 🔑 BADOL-BOT-V5 Function Names
+## ⚙️ config.json: কী কী এডিট করবেন
 
-BADOL-BOT-V5-তে সব function-এর নতুন নাম দেওয়া হয়েছে।
-**পুরনো নামও কাজ করে** — backward compatible।
+### ✅ অবশ্যই বদলাতে হবে
 
-| নতুন নাম (ব্যবহার করো) | পুরনো নাম | কখন চলে |
-|------------------------|-----------|---------|
-| `onStartBadol`         | `onStart`    | command run হলে |
-| `onChatBadol`          | `onChat`     | প্রতিটা message-এ |
-| `onReplyBadol`         | `onReply`    | bot-এর message-এ reply দিলে |
-| `onReactionBadol`      | `onReaction` | bot-এর message-এ reaction দিলে |
-| `onEventsBadol`        | `onEvent`    | group system events-এ |
-| `onLoadBadol`          | `onLoad`     | bot start হলে একবার |
+| ফিল্ড | কী বসাবেন |
+|---|---|
+| `adminBot` | আপনার ফেসবুক UID। যেমন `["1000xxxxxxxxxx"]`। একাধিক অ্যাডমিন হলে কমা দিয়ে |
+| `ownerLink` | আপনার ফেসবুক প্রোফাইল লিংক |
+
+### 🔧 ইচ্ছে হলে বদলাতে পারেন
+
+| ফিল্ড | কাজ |
+|---|---|
+| `botName` | বটের নাম |
+| `prefix` | কমান্ডের আগে কোন চিহ্ন দেবেন (ডিফল্ট `+`) |
+| `ownerName` | ওনারের নাম |
+| `timezone` | টাইমজোন (ডিফল্ট `Asia/Dhaka`) |
+| `theme.*` | ইমোজি, ডিভাইডার, help-এর টাইটেল |
+| `messages.*` | ওয়েলকাম, গুডবাই, এরর মেসেজের লেখা। `{userName}`, `{prefix}`, `{seconds}` বদলাবে না |
+| `permissions.publicCommands` | যেসব কমান্ড সবাই ব্যবহার করতে পারবে। নতুন কমান্ড খুলতে নাম যোগ করুন |
+| `reactUnsend.enabled` | `false` করলে রিয়্যাক্ট দিলে মেসেজ ডিলিট বন্ধ |
+| `behavior.adminOnly` | `true` করলে বট শুধু অ্যাডমিনের কথা শুনবে |
+| `behavior.bannedUserIDs` / `bannedThreadIDs` | ব্যান করা ইউজার/গ্রুপের UID |
+| `behavior.whiteListMode` | `true` করলে শুধু `whiteListThreadIDs`-এর গ্রুপে চলবে |
+
+### 🛑 অ্যাকাউন্ট বাঁচাতে এগুলো কমাবেন না
+
+| ফিল্ড | কেন |
+|---|---|
+| `safety.replyDelayMs` | রিপ্লাইয়ের মাঝের বিরতি। কমালে স্প্যাম ধরা পড়বে |
+| `safety.globalCommandsPerMinute` | মিনিটে মোট কমান্ড লিমিট |
+| `safety.perUserCooldownSeconds` | একজনের কমান্ডের মাঝের বিরতি |
+| `safety.disableEvalCommand` / `disableShellCommand` | `true`-ই রাখুন, নইলে সার্ভার হ্যাক হতে পারে |
+| `dashboard.enabled` | পাবলিক বটে `false` রাখুন |
+| `behavior.listenEvents` | `true` রাখুন, নইলে রিয়্যাক্ট দেখতে পাবে না |
+
+### ❌ গোপন কিছু এখানে লিখবেন না
+পাসওয়ার্ড, কুকি, টোকেন কিছুই `config.json`-এ না। এগুলো শুধু `account.json` আর `.env`-এ।
 
 ---
 
-## 📄 নতুন Command বানানোর নিয়ম
+## 🍪 কুকি (account.json) কীভাবে নেবেন
 
-`MCS/Commands/demo-command.js` এবং `MCS/Events/demo-event.js` দেখো।
-এই দুটো ফাইলে সব function-এর উদাহরণ বাংলায় বুঝিয়ে দেওয়া আছে।
+1. বটের আলাদা ফেসবুক অ্যাকাউন্ট দিয়ে **কম্পিউটারের ব্রাউজারে** লগইন করুন।
+2. facebook.com খোলা অবস্থায় **Cookie-Editor** খুলে **Export → JSON** চাপুন।
+3. প্রজেক্ট ফোল্ডারে `account.json` নামে ফাইল বানিয়ে সেটা পেস্ট করে সেভ করুন।
+4. ফাইলটা `[ {...}, {...} ]` অ্যারে ফরম্যাটে থাকতে হবে।
 
-```js
-module.exports.config = {
-    name: "mycmd",
-    credit: "MOHAMMAD BADOL",  // ⚠️ এটা না থাকলে load হবে না
-    role: 0,
-    prefix: true,
-    cooldown: 3
-};
+⚠️ কুকি = পাসওয়ার্ড। এটা কোনো চ্যাটে, গ্রুপে বা GitHub-এ দেবেন না। কুকি এক্সপায়ার হলে নতুন করে এক্সপোর্ট করে এই ফাইল বদলাতে হবে।
 
-module.exports.onStartBadol = async function (api, event, args) {
-    api.sendMessage("Hello!", event.threadID, event.messageID);
-};
-```
+---
 
+## 🕹️ কমান্ড ও পারমিশন
+
+| কমান্ড | কে ব্যবহার করতে পারবে |
+|---|---|
+| `bby` | **সবাই** |
+| বাকি সব | **শুধু অ্যাডমিন** |
+
+বাকিরা চালালে `messages.noPermission`-এর লেখা দেখাবে।
+
+**রিয়্যাক্ট দিয়ে ডিলিট:** বটের পাঠানো যেকোনো মেসেজে রিয়্যাক্ট দিলে বট ওটা unsend করে দেবে। অন্য কারও মেসেজে কিছু হবে না।
+
+---
+
+## 🌐 পাবলিক করার আগে চেকলিস্ট
+
+- [ ] `account.json` ও `.env` GitHub-এ যাচ্ছে না (`git status` দিয়ে দেখুন)
+- [ ] `config.json`-এ কোনো পাসওয়ার্ড/কুকি নেই
+- [ ] বটের জন্য আলাদা অ্যাকাউন্ট ব্যবহার করছেন, মেইন আইডি নয়
+- [ ] `eval`/`shell` কমান্ড বন্ধ আছে
+- [ ] ড্যাশবোর্ড বন্ধ (বা পাসওয়ার্ড দেওয়া)
+- [ ] `adminBot`-এ শুধু বিশ্বস্ত UID আছে
+- [ ] সব সেফটি লিমিট আগের মতোই আছে
+
+---
+
+## 🔍 সমস্যা হলে
+
+| সমস্যা | সমাধান |
+|---|---|
+| লগইন হচ্ছে না | কুকি এক্সপায়ার। নতুন করে এক্সপোর্ট করে `account.json` বদলান |
+| Checkpoint / সিকিউরিটি চেক | ব্রাউজারে ওই অ্যাকাউন্টে ঢুকে ভেরিফাই করুন, তারপর নতুন কুকি নিন। বারবার লগইনের চেষ্টা করবেন না |
+| বট রিপ্লাই দিচ্ছে না | প্রিফিক্স ঠিক আছে কিনা, `behavior.adminOnly` বা `whiteListMode` চালু কিনা দেখুন |
+| কমান্ডে "শক্তি নেই" বলছে | আপনার UID `adminBot`-এ ঠিকভাবে বসেছে কিনা দেখুন |
+| রিয়্যাক্টে মেসেজ ডিলিট হচ্ছে না | `reactUnsend.enabled` ও `behavior.listenEvents` দুটোই `true` কিনা দেখুন |
+| `config.json` এরর | JSON-এ কমা বা কোটেশন ভুল হতে পারে। jsonlint.com-এ চেক করুন |
+
+---
+
+## 📌 মনে রাখবেন
+
+- বট সবসময় চালু রাখলে VPS বা `pm2` ব্যবহার করুন। কুকি নষ্ট হলে বট নিজে থেমে যায়, আর pm2 ঘনঘন রিস্টার্ট করলে বারবার লগইনে অ্যাকাউন্ট ঝুঁকিতে পড়ে। তাই এভাবে চালান:
+  ```bash
+  pm2 start index.js --name saju-hrrr-bot --restart-delay 60000 --max-restarts 5
+  ```
+- ফেসবুক লাইব্রেরি (`@dongdev/fca-unofficial`) ঘনঘন বদলায়। `npm install` ব্যর্থ হলে বা লগইন না হলে `package.json`-এ অন্য ফর্ক (যেমন `ws3-fca`) চেষ্টা করুন। `index.js` একাধিক লাইব্রেরি নিজে খুঁজে নেয়।
+- `config.json`-এর `dashboard` ও `database` সেকশন এখনো কোডে ব্যবহার হচ্ছে না, ভবিষ্যতের জন্য রাখা।
+- অ্যাকাউন্টে একসাথে অনেক গ্রুপ বা অনেক বেশি মেসেজ পাঠাবেন না।
+- নতুন অ্যাকাউন্টে প্রথম কিছুদিন বট কম ব্যবহার করুন।
+- ফেসবুক নিয়ম বদলালে লাইব্রেরি আপডেট করতে হতে পারে।
+
+*Made by Saju 💀*
