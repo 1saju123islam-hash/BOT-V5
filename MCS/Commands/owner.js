@@ -1,126 +1,130 @@
-const fs = require("fs");
-const path = require("path");
-const axios = require("axios");
+'use strict';
+
+/**
+ * 💀 owner: ওনারের হরর প্রোফাইল কার্ড
+ *
+ * - GIF আর ছবি প্রথমবার ডাউনলোড হয়ে cache/ ফোল্ডারে জমে থাকে
+ * - ডাউনলোড ব্যর্থ হলে শুধু লেখা যায়
+ * - কোনো বাইরের প্যাকেজ লাগে না (Node 18+ এর fetch ব্যবহার)
+ *
+ * ⚠️ ডিফল্টে এটা অ্যাডমিন-অনলি। সবাইকে দেখাতে চাইলে config.json-এর
+ *    permissions.publicCommands-এ "owner" যোগ করুন।
+ */
+
+const fs = require('fs');
+const path = require('path');
+
+// ── বদলাতে চাইলে শুধু এই দুটো লিংক ──
+const GIF_URL = 'https://files.catbox.moe/2tj87o.gif';
+const PHOTO_URL = 'https://files.catbox.moe/2tj87o.gif';
+
+const CACHE_DIR = path.join(__dirname, '..', 'cache');
+const MAX_BYTES = 20 * 1024 * 1024; // ২০ MB এর বেশি হলে নেবে না
+
+const OWNER_TEXT = `☠️━━━〔 𝐎𝐖𝐍𝐄𝐑 𝐏𝐑𝐎𝐅𝐈𝐋𝐄 〕━━━☠️
+
+  🩸 𓆩 💀 𝐒𝐀𝐉𝐔_𝐈𝐒𝐋𝐀𝐌 💀 𓆪 🩸
+     𝐓𝐇𝐄 𝐃𝐀𝐑𝐊𝐍𝐄𝐒𝐒 𝐁𝐄𝐇𝐈𝐍𝐃
+
+🕯️━━━━━━━━━━━━━━━━━━🕯️
+
+👁️━━〔 𝐏𝐄𝐑𝐒𝐎𝐍𝐀𝐋 〕━━👁️
+
+  🩸 𝐍𝐀𝐌𝐄        : SAJU ISLAM
+  🩸 𝐔𝐒𝐄𝐑𝐍𝐀𝐌𝐄    : saju_islam
+  🩸 𝐂𝐎𝐔𝐍𝐓𝐑𝐘     : BANGLADESH 🇧🇩
+  🩸 𝐋𝐀𝐍𝐆𝐔𝐀𝐆𝐄    : BANGLA / ENGLISH
+  🩸 𝐏𝐄𝐑𝐒𝐎𝐍𝐀𝐋𝐈𝐓𝐘 : CALM & DEADLY 🖤
+  🩸 𝐌𝐈𝐍𝐃𝐒𝐄𝐓     : DREAM BIG ⚡
+
+🦇━━〔 𝐃𝐄𝐕𝐄𝐋𝐎𝐏𝐄𝐑 〕━━🦇
+
+  🕷️ 𝐃𝐄𝐕𝐄𝐋𝐎𝐏𝐄𝐑 𝐁𝐘 : 𝐒𝐀𝐉𝐔_𝐈𝐒𝐋𝐀𝐌 💻
+  🕷️ 𝐒𝐊𝐈𝐋𝐋       : JAVASCRIPT
+  🕷️ 𝐑𝐔𝐍𝐓𝐈𝐌𝐄     : NODE.JS
+  🕷️ 𝐏𝐑𝐎𝐉𝐄𝐂𝐓     : SAJU-HRRR-BOT
+  🕷️ 𝐇𝐎𝐒𝐓𝐈𝐍𝐆     : RENDER 🚀
+
+⚰️━━〔 𝐂𝐎𝐍𝐓𝐀𝐂𝐓 〕━━⚰️
+
+  📘 𝐅𝐀𝐂𝐄𝐁𝐎𝐎𝐊
+  https://www.facebook.com/share/1JzvB27bM6/
+
+  📱 𝐖𝐇𝐀𝐓𝐒𝐀𝐏𝐏
+  https://wa.me/qr/VTLBHG2IKAZFG1
+
+  ✈️ 𝐓𝐄𝐋𝐄𝐆𝐑𝐀𝐌
+  https://t.me/Saju_404
+
+  🔢 𝐈𝐌𝐎 𝐈𝐃
+  imoid_sqj8aBi4n5
+
+  📧 𝐄𝐌𝐀𝐈𝐋
+  1saju123islam@gmail.com
+
+🕯️━━〔 𝐌𝐘 𝐌𝐈𝐍𝐃𝐒𝐄𝐓 〕━━🕯️
+
+  ❝ কথা কম, কাজ বেশি 🖇️
+    অন্ধকারই আমার ঘর, ভয় আমার সঙ্গী 💀 ❞
+
+     𓆩 𝐏𝐎𝐖𝐄𝐑𝐄𝐃 𝐁𝐘 𓆪
+       𝐒𝐀𝐉𝐔_𝐈𝐒𝐋𝐀𝐌
+
+   ☠️ 𝐒𝐓𝐀𝐘 𝐀𝐋𝐈𝐕𝐄... 𝐈𝐅 𝐘𝐎𝐔 𝐂𝐀𝐍 ☠️`;
+
+/**
+ * লিংক থেকে ফাইল নামিয়ে cache/-এ রাখে। আগে নামানো থাকলে সেটাই ব্যবহার করে।
+ * কোনো সমস্যা হলে null ফেরত দেয় (তখন শুধু লেখা যাবে)।
+ */
+async function getCached(url, fileName) {
+  const file = path.join(CACHE_DIR, fileName);
+  try {
+    if (fs.existsSync(file) && fs.statSync(file).size > 0) return file;
+
+    fs.mkdirSync(CACHE_DIR, { recursive: true });
+    const res = await fetch(url, {
+      headers: { 'User-Agent': 'Mozilla/5.0' },
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!res.ok) return null;
+
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (!buf.length || buf.length > MAX_BYTES) return null;
+
+    const tmp = `${file}.tmp`;
+    fs.writeFileSync(tmp, buf);
+    fs.renameSync(tmp, file); // আধা-নামানো ফাইল যেন cache-এ না থাকে
+    return file;
+  } catch (_) {
+    return null;
+  }
+}
 
 module.exports = {
-    config: {
-        name: "owner",
-        aliases: ["dev", "info"],
-        version: "6.1.0",
-        role: 0,
-        credit: "MOHAMMAD BADOL",
-        description: "bot developer information",
-        cooldown: 3,
-        prefix: true
-    },
-    
-    onStartBadol: async (api, event) => {
-        const OWNER_ID = "61591265887748";
-        const cacheDir = path.join(__dirname, "../../cache");
-        if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir, { recursive: true });
-        const imgPath = path.join(cacheDir, `owner_${OWNER_ID}.png`);
-        const fbPicUrl = `https://graph.facebook.com/${OWNER_ID}/picture?height=720&width=720&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`;
-        
-        let attachment = null;
-        try {
-            const res = await axios.get(fbPicUrl, { responseType: 'arraybuffer', timeout: 15000 });
-            fs.writeFileSync(imgPath, Buffer.from(res.data));
-            attachment = fs.createReadStream(imgPath);
-        } catch (e) {}
-        
-        const uptime = process.uptime();
-        const h = Math.floor(uptime / 3600);
-        const m = Math.floor((uptime % 3600) / 60);
-        
-        let totalGroups = 0;
-        try {
-            const list = await api.getThreadList(100, null, ["INBOX"]);
-            totalGroups = list.filter(t => t.isGroup).length;
-        } catch (e) {}
-        
-        const msg = `👑 MOHAMMAD BADOL - DEV 👑
-━━━━━━━━━━━━━━━━━━━━
+  config: {
+    name: 'owner',
+    aliases: ['admin', 'creator', 'dev'],
+    version: '8.0.0',
+    author: 'saju_islam',
+    cooldown: 5,
+    description: 'ওনারের হরর প্রোফাইল কার্ড দেখায়',
+    category: 'Information',
+    usage: '{prefix}owner',
+  },
 
-╭─ PROFILE ─╮
-│ Name: MOHAMMAD BADOL
-│ Nick: B4D9L | 29+ Y
-│ User: B4D9L999
-│ Islam | B+ | Single
-│ UID: ${OWNER_ID}
-╰───────────╯
+  run: async ({ reply }) => {
+    const files = (
+      await Promise.all([
+        getCached(GIF_URL, 'owner_horror.gif'),
+        getCached(PHOTO_URL, 'owner_photo.png'),
+      ])
+    ).filter(Boolean);
 
-╭─ LOCATION ─╮
-│ Paikgacha, Khulna
-│ Dhaka, BD 🇧🇩
-│ Bangla, English
-╰───────────╯
+    if (!files.length) return reply(OWNER_TEXT);
 
-╭─ CODING ─╮
-│ JS, Node.js, Python
-│ BJS, Express, Goat
-│ 5+ Y | 100+ Project
-│ Full Stack Dev
-╰──────────╯
-
-╭─ BOT EXPERT ─╮
-│ Messenger Bot ✅
-│ Telegram Bot ✅
-│ AI, Tools, Manager
-│ Custom Bot Order ✅
-╰─────────────╯
-
-╭─ SERVICES ─╮
-│ • Messenger Bot
-│ • Telegram Bot
-│ • Bug Fix & Host
-│ • API & Custom Cmd
-│ • Bot Sell V5
-╰───────────╯
-
-╭─ CONTACT ─╮
-│ FB: m.me/B4D9L999
-│ TG: t.me/B4D9L_007
-│ WA: +8801782721761
-│ Mail: badolbot17@gmail.com
-│ Git: BADOL-VAI
-╰──────────╯
-
-╭─ ACHIEVEMENT ─╮
-│ Top Dev 2024
-│ BADOL-BOT V1-V5
-│ 10K+ Followers
-│ ⭐⭐⭐⭐⭐ 5.0
-╰──────────────╯
-
-╭─ SUPPORT LINKS ─╮
-│ 1. Help Bot Page
-│ fb.com/mcs.help.bot
-│ 2. Official Page
-│ fb.com/ITZ.BADOL.VAI
-│ 3. Technical Group
-│ fb.com/groups/technical.
-│ badol.vai.muslim.cyber
-│ 4. Help Group
-│ fb.com/groups/mcs.help.bot
-│ 5. Badol Vai Group
-│ fb.com/groups/badolvai
-╰────────────────╯
-
-╭─ BOT INFO ─╮
-│ BADOL-BOT-V5
-│ V6.1.0 | Node.js
-│ Up: ${h}h ${m}m
-│ Groups: ${totalGroups}+
-│ 🟢 Online Active
-╰──────────╯
-
-━━━━━━━━━━━━━━━━━━━━
-⚡ Need Bot? Inbox Me!
-🤖 BADOL-BOT-V5
-👑 MOHAMMAD BADOL`;
-        
-        api.sendMessage({ body: msg, attachment: attachment }, event.threadID, () => {
-            try { if (fs.existsSync(imgPath)) fs.unlinkSync(imgPath); } catch (e) {}
-        }, event.messageID);
-    }
+    return reply({
+      body: OWNER_TEXT,
+      attachment: files.map((f) => fs.createReadStream(f)),
+    });
+  },
 };
