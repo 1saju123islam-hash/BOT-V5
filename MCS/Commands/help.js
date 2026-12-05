@@ -1,126 +1,279 @@
-const fs = require("fs");
-const path = require("path");
-const axios = require("axios");
+'use strict';
 
-function toBoldItalic(text) {
-    const map = {
-        "a": "𝚊", "b": "𝚋", "c": "𝚌", "d": "𝚍", "e": "𝚎", "f": "𝚏", "g": "𝚐", "h": "𝚑", "i": "𝚒", "j": "𝚓", "k": "𝚔", "l": "𝚕", "m": "𝚖", "n": "𝚗", "o": "𝚘", "p": "𝚙", "q": "𝚚", "r": "𝚛", "s": "𝚜", "t": "𝚝", "u": "𝚞", "v": "𝚟", "w": "𝚠", "x": "𝚡", "y": "𝚢", "z": "𝚣",
-        "A": "𝙰", "B": "𝙱", "C": "𝙲", "D": "𝙳", "E": "𝙴", "F": "𝙵", "G": "𝙶", "H": "𝙷", "I": "𝙸", "J": "𝙹", "K": "𝙺", "L": "𝙻", "M": "𝙼", "N": "𝙽", "O": "𝙾", "P": "𝙿", "Q": "𝚀", "R": "𝚁", "S": "𝚂", "T": "𝚃", "U": "𝚄", "V": "𝚅", "W": "𝚆", "X": "𝚇", "Y": "𝚈", "Z": "𝚉",
-        "0": "𝟶", "1": "𝟷", "2": "𝟸", "3": "𝟹", "4": "𝟺", "5": "𝟻", "6": "𝟼", "7": "𝟽", "8": "𝟾", "9": "𝟿"
-    };
-    return String(text).split('').map(function(char) { return map[char] || char; }).join('');
+/**
+ * 📜 help: হরর কমান্ড মেনু
+ *
+ *  +help             → মেনু (পেজ ১)
+ *  +help 2           → পেজ ২
+ *  +help page 2      → পেজ ২
+ *  +help <কমান্ড>     → কমান্ডের বিস্তারিত
+ *
+ * - যে কমান্ড ব্যবহারকারী চালাতে পারবে না, সেটা মেনুতে দেখায় না
+ * - মেসেজ maxMessageLength-এর মধ্যে রাখতে নিজে পেজ ভাগ করে
+ * - ভিডিও একবার নামলে cache/-এ জমা থাকে, নামাতে না পারলে শুধু লেখা যায়
+ *
+ * ⚠️ ডিফল্টে এটা অ্যাডমিন-অনলি। সবাই দেখুক চাইলে config.json-এর
+ *    permissions.publicCommands-এ "help" যোগ করুন।
+ */
+
+const fs = require('fs');
+const path = require('path');
+
+// ── ভিডিও (বদলাতে বা বন্ধ করতে চাইলে এখানে) ──
+const SEND_VIDEO = true;
+const VIDEOS = [
+  'https://i.imgur.com/ecXDl4n.mp4',
+  'https://i.imgur.com/3RN6ojn.mp4',
+  'https://i.imgur.com/rkcppUj.mp4',
+];
+
+const CACHE_DIR = path.join(__dirname, '..', 'cache');
+const MAX_BYTES = 25 * 1024 * 1024;
+
+const CATEGORY_ICONS = {
+  admin: '⚙️',
+  'ai core': '🧠',
+  'ai image': '🪄',
+  anime: '👹',
+  chat: '💬',
+  config: '🔧',
+  economy: '💰',
+  fun: '🩸',
+  game: '🎮',
+  group: '🛡️',
+  image: '🖼️',
+  info: '🧿',
+  information: '👑',
+  media: '🎬',
+  other: '🌀',
+  owner: '🏆',
+  system: '🕸️',
+};
+
+const COMMAND_ICONS = {
+  bby: '👻',
+  owner: '🕴️',
+  help: '📜',
+  admin: '🛡️',
+  kick: '🔨',
+  prefix: '⚡',
+  download: '📥',
+  weather: '🌩️',
+};
+
+const normalize = (x) =>
+  String(x || '')
+    .trim()
+    .toLowerCase()
+    .replace(/\.js$/i, '');
+
+/* ───────────── ভিডিও ───────────── */
+
+function videoFile(i) {
+  return path.join(CACHE_DIR, `help_video_${i}.mp4`);
 }
 
-module.exports = {
-    config: {
-        name: "help",
-        aliases: ["menu"],
-        credit: "MOHAMMAD BADOL",
-        prefix: true,
-        role: 0,
-        cooldown: 5,
-        description: "Custom template style help menu with alphabetical grouping and numbering"
-    },
+async function downloadVideo(i) {
+  const file = videoFile(i);
+  const res = await fetch(VIDEOS[i], {
+    headers: { 'User-Agent': 'Mozilla/5.0' },
+    signal: AbortSignal.timeout(40000),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-    onStartBadol: async (api, event, args) => {
-        const config = JSON.parse(fs.readFileSync(path.join(__dirname, "../../config.json"), "utf-8"));
-        const prefix = config.BOT_INFO.PREFIX;
-        const botName = config.BOT_INFO.BOT_NAME || "BADOL-BOT-V5";
-        const commands = global.commands;
-        const ownerName = "MOHAMMAD BADOL";
-        const imgURL = "https://drive.google.com/uc?export=download&id=1detiUoL9Xqlaf9pdAclNWG32t2W78oDX";
+  const declared = Number(res.headers.get('content-length')) || 0;
+  if (declared > MAX_BYTES) throw new Error('ভিডিও অনেক বড়');
 
-        const getStream = async (url) => {
-            const res = await axios.get(url, { responseType: "stream" });
-            return res.data;
-        };
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (!buf.length || buf.length > MAX_BYTES) throw new Error('ভিডিওর সাইজ ঠিক নেই');
 
-        if (!args[0]) {
-            const sortedCmdNames = Array.from(commands.keys()).sort();
-            
-            const grouped = {};
-            for (const name of sortedCmdNames) {
-                const firstLetter = name.charAt(0).toUpperCase();
-                if (!grouped[firstLetter]) {
-                    grouped[firstLetter] = [];
-                }
-                grouped[firstLetter].push(name);
-            }
+  const tmp = `${file}.tmp`;
+  fs.writeFileSync(tmp, buf);
+  fs.renameSync(tmp, file); // আধা-নামানো ফাইল cache-এ থাকবে না
+  return file;
+}
 
-            let totalCommands = sortedCmdNames.length;
-            let msg = `╭───❍ ${toBoldItalic("Help-Menu")} ❍───╮\n`;
-            let cmdIndex = 0;
+/** আগে নামানো ভিডিও থাকলে সেটাই (random), নইলে একটা নামানোর চেষ্টা। ব্যর্থ হলে null। */
+async function pickVideo() {
+  if (!SEND_VIDEO || !VIDEOS.length) return null;
+  try {
+    fs.mkdirSync(CACHE_DIR, { recursive: true });
+    const cached = VIDEOS.map((_, i) => i).filter(
+      (i) => fs.existsSync(videoFile(i)) && fs.statSync(videoFile(i)).size > 0
+    );
+    if (cached.length) return videoFile(cached[Math.floor(Math.random() * cached.length)]);
+    return await downloadVideo(Math.floor(Math.random() * VIDEOS.length));
+  } catch (_) {
+    return null;
+  }
+}
 
-            for (const letter of Object.keys(grouped).sort()) {
-                msg += `┏━━━ [ ${toBoldItalic(letter)} ] ━━━❥\n`;
-                for (const name of grouped[letter]) {
-                    cmdIndex++;
-                    msg += `├‣ ${toBoldItalic(String(cmdIndex))} ✿ ${prefix}${toBoldItalic(name)}\n`;
-                }
-                msg += `┗━━━━━━━━━━━━━━━❥\n\n`;
-            }
+/* ───────────── লেখা তৈরি ───────────── */
 
-            msg += `𝄞⋆⃝🧚‍${toBoldItalic(botName)}🧚‍⋆⃝𝄞\n`;
-            msg += `┊│╭──────────────────◈\n`;
-            msg += `┊││▸ ✿ ${toBoldItalic("Bot Prefix")}: ${prefix}\n`;
-            msg += `┊││▸ ✿ ${toBoldItalic("Bot Name")}: ${toBoldItalic(botName)}\n`;
-            msg += `┊││▸ ✿ ${toBoldItalic("Total Commands")}: ${toBoldItalic(String(totalCommands))}\n`;
-            msg += `┊││▸ ✿ ${toBoldItalic("Dev")}: ${toBoldItalic(ownerName)}\n`;
-            msg += `┊│╰──────────────────◈\n`;
-            msg += `╰────────────────────⟡\n\n`;
-            msg += `✨ ${toBoldItalic("Use")}: ${prefix}${toBoldItalic("help")} [${toBoldItalic("command name")}] ✨`;
+function buildHeader({ total, categories, prefix, page, pages }) {
+  return (
+    '┏━━━━━━━━━━━━━━━━━━━━━━━━━━┓\n' +
+    '┃ ☠️ 𓆩 💀 𝐒𝐀𝐉𝐔-𝐇𝐑𝐑𝐑-𝐁𝐎𝐓 💀 𓆪 ☠️\n' +
+    '┃ 🕯️ 𝐓𝐇𝐄 𝐂𝐇𝐀𝐌𝐁𝐄𝐑 𝐎𝐅 𝐂𝐎𝐌𝐌𝐀𝐍𝐃𝐒\n' +
+    '┣┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┫\n' +
+    `┃ 🩸 𝐂𝐎𝐌𝐌𝐀𝐍𝐃𝐒    ⟢ ${total}\n` +
+    `┃ 👁️ 𝐂𝐀𝐓𝐄𝐆𝐎𝐑𝐈𝐄𝐒   ⟢ ${categories}\n` +
+    `┃ ⚡ 𝐏𝐑𝐄𝐅𝐈𝐗       ⟢ ${prefix}\n` +
+    `┃ 📜 𝐏𝐀𝐆𝐄         ⟢ ${String(page).padStart(2, '0')} ⫻ ${String(pages).padStart(2, '0')}\n` +
+    '┗━━━━━━━━━━━━━━━━━━━━━━━━━━┛'
+  );
+}
 
-            return api.sendMessage({
-                body: msg.trim(),
-                attachment: await getStream(imgURL)
-            }, event.threadID, event.messageID);
-        }
+function buildFooter(prefix, example) {
+  return (
+    '\n\n┏━━━━━━━━━━━━━━━━━━━━━━━━━━┓\n' +
+    `┃ 🩸 ${prefix}help ⤷ মেনু\n` +
+    `┃ 👁️ ${prefix}help ${example} ⤷ বিস্তারিত\n` +
+    `┃ 📜 ${prefix}help 2 ⤷ পরের পেজ\n` +
+    '┃ ☠️ 𝐒𝐓𝐀𝐘 𝐀𝐋𝐈𝐕𝐄... 𝐈𝐅 𝐘𝐎𝐔 𝐂𝐀𝐍\n' +
+    '┗━━━━━━━━━━━━━━━━━━━━━━━━━━┛'
+  );
+}
 
-        const cmdName = args[0].toLowerCase();
-        const command = Array.from(commands.values()).find(c => c.config.name === cmdName || c.config.aliases?.includes(cmdName));
+function categoryHeader(cat, count) {
+  const icon = CATEGORY_ICONS[cat.toLowerCase()] || '🕷️';
+  return `\n\n╭─⫷ ${icon} ${cat.toUpperCase()} ⌗ ${String(count).padStart(2, '0')} ⫸\n`;
+}
 
-        if (!command)
-            return api.sendMessage(`❌ ${toBoldItalic("Command not found")}. ${toBoldItalic("Use")} ${prefix}${toBoldItalic("help")} ${toBoldItalic("to see all commands")}.`, event.threadID, event.messageID);
+/** মেসেজ যেন সীমা না ছাড়ায়, সেজন্য ক্যাটাগরি ধরে ধরে পেজ ভাগ করে */
+function paginate(categories, budget) {
+  const pages = [];
+  let body = '';
 
-        const configCmd = command.config;
-        let details = `╭──────────────────────╮\n│ 『 ${toBoldItalic("COMMAND DETAILS")} 』\n├──────────────────────┤\n`;
+  for (const cat of Object.keys(categories).sort()) {
+    const names = categories[cat].slice().sort();
+    let needHeader = true;
 
-        for (const key in configCmd) {
-            if (configCmd[key] !== undefined && configCmd[key] !== null) {
-                const formattedKey = key.charAt(0).toUpperCase() + key.slice(1);
-                let value = configCmd[key];
+    for (let i = 0; i < names.length; i += 2) {
+      const a = names[i];
+      const b = names[i + 1];
+      const icon = (n) => COMMAND_ICONS[n.toLowerCase()] || '🕷️';
+      const row = `┊ ${icon(a)} ${a}${b ? ` ⟡ ${icon(b)} ${b}` : ''}\n`;
 
-                if (Array.isArray(value)) value = value.join(", ");
-                if (typeof value === "boolean") value = value ? "Yes" : "No";
-
-                const strVal = String(value);
-                
-                // ডিসক্রিপশন বা লম্বা লেখা সুন্দরভাবে ফ্রেমে বাঁধার লজিক
-                if (strVal.length > 20 || key === "description") {
-                    details += `│ ✦ ${toBoldItalic(formattedKey)}:\n`;
-                    const words = strVal.split(" ");
-                    let line = "│   ";
-                    for (const word of words) {
-                        if ((line + " " + word).length > 28) {
-                            details += `${toBoldItalic(line)}\n`;
-                            line = "│   " + word;
-                        } else {
-                            line += (line === "│   " ? "" : " ") + word;
-                        }
-                    }
-                    if (line.trim() !== "│") {
-                        details += `${toBoldItalic(line)}\n`;
-                    }
-                } else {
-                    details += `│ ✦ ${toBoldItalic(formattedKey)}: ${toBoldItalic(strVal)}\n`;
-                }
-            }
-        }
-        details += `╰──────────────────────╯`;
-
-        return api.sendMessage({
-            body: details,
-            attachment: await getStream(imgURL)
-        }, event.threadID, event.messageID);
+      let piece = (needHeader ? categoryHeader(cat, names.length) : '') + row;
+      if (body && body.length + piece.length > budget) {
+        pages.push(body);
+        body = '';
+        piece = categoryHeader(cat, names.length) + row;
+      }
+      body += piece;
+      needHeader = false;
     }
+  }
+  if (body) pages.push(body);
+  return pages;
+}
+
+function buildDetails(cfg, prefix) {
+  const aliases = Array.isArray(cfg.aliases) && cfg.aliases.length ? cfg.aliases.join(', ') : 'নেই';
+  const usage = String(cfg.usage || '{prefix}{name}')
+    .replace(/\{prefix\}|\{pn\}/g, prefix)
+    .replace(/\{name\}/g, cfg.name);
+
+  return (
+    '┏━━━━━━━━━━━━━━━━━━━━━━━━━━┓\n' +
+    '┃ ☠️ 𓆩 💀 𝐂𝐎𝐌𝐌𝐀𝐍𝐃 𝐈𝐍𝐓𝐄𝐋 💀 𓆪 ☠️\n' +
+    '┣┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┫\n' +
+    `┃ 🏷️ নাম: ${cfg.name}\n` +
+    `┃ 📦 ভার্সন: ${cfg.version || 'N/A'}\n` +
+    `┃ 👑 লেখক: ${cfg.author || 'অজানা'}\n` +
+    `┃ 🗂️ ক্যাটাগরি: ${cfg.category || 'Other'}\n` +
+    `┃ 🔗 অন্য নাম: ${aliases}\n` +
+    `┃ ⏳ cooldown: ${Number(cfg.cooldown) || 0} সেকেন্ড\n` +
+    '┣┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┫\n' +
+    `┃ 📝 ${cfg.description || 'বর্ণনা নেই'}\n` +
+    `┃ 📜 ব্যবহার: ${usage}\n` +
+    '┗━━━━━━━━━━━━━━━━━━━━━━━━━━┛'
+  );
+}
+
+/* ───────────── কমান্ড ───────────── */
+
+module.exports = {
+  config: {
+    name: 'help',
+    aliases: ['menu', 'cmds'],
+    version: '6.0.0',
+    author: 'saju_islam',
+    cooldown: 3,
+    category: 'info',
+    description: 'হরর কমান্ড মেনু',
+    usage: '{prefix}help | {prefix}help <কমান্ড> | {prefix}help page <নম্বর>',
+  },
+
+  run: async ({ reply, args, commands, prefix, canUse, config }) => {
+    const maxLen = Number(config.safety && config.safety.maxMessageLength) || 2000;
+
+    // যে কমান্ড এই ব্যবহারকারী চালাতে পারবে শুধু সেগুলো
+    const visible = [...commands.values()].filter(
+      (m) => m && m.config && m.config.name && canUse(m.config.name)
+    );
+    if (!visible.length) return reply('⚠️ কোনো কমান্ড পাওয়া যায়নি।');
+
+    const first = String(args[0] || '').toLowerCase();
+
+    // ── একটা কমান্ডের বিস্তারিত ──
+    if (first && first !== 'page' && !/^\d+$/.test(first)) {
+      const target = normalize(first);
+      const found = visible.find(
+        (m) =>
+          normalize(m.config.name) === target ||
+          (m.config.aliases || []).some((a) => normalize(a) === target)
+      );
+      if (!found) {
+        return reply(
+          '╭━━〔 ⚠️ কমান্ড পাওয়া যায়নি 〕\n' +
+            `┊ 👁️ খোঁজা হয়েছে: ${args[0]}\n` +
+            `┊ 📜 মেনু দেখতে: ${prefix}help\n` +
+            '╰━━━━━━━━━━━━━━━━━━━━'
+        );
+      }
+      return reply(buildDetails(found.config, prefix));
+    }
+
+    // ── মেনু ──
+    const categories = Object.create(null);
+    for (const { config: c } of visible) {
+      const cat = String(c.category || 'Other');
+      (categories[cat] = categories[cat] || []).push(c.name);
+    }
+
+    const example = visible[0].config.name;
+    const footer = buildFooter(prefix, example);
+    const headerSize = buildHeader({
+      total: visible.length,
+      categories: Object.keys(categories).length,
+      prefix,
+      page: 1,
+      pages: 1,
+    }).length;
+    const budget = Math.max(300, maxLen - headerSize - footer.length - 20);
+
+    const pages = paginate(categories, budget);
+    let page = 1;
+    if (first === 'page') page = parseInt(args[1], 10) || 1;
+    else if (/^\d+$/.test(first)) page = parseInt(first, 10) || 1;
+    page = Math.max(1, Math.min(page, pages.length));
+
+    const text =
+      buildHeader({
+        total: visible.length,
+        categories: Object.keys(categories).length,
+        prefix,
+        page,
+        pages: pages.length,
+      }) +
+      pages[page - 1] +
+      footer;
+
+    const video = await pickVideo();
+    if (!video) return reply(text);
+
+    return reply({ body: text, attachment: fs.createReadStream(video) });
+  },
 };
