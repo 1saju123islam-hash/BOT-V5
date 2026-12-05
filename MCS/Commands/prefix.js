@@ -6,98 +6,206 @@ module.exports = {
     config: {
         name: "prefix",
         aliases: ["prefixinfo", "pref"],
-        credit: "MOHAMMAD BADOL",
+        credit: "SAJU_ISLAM",
         prefix: false,
         role: 0,
         cooldown: 3,
-        description: "Show or change bot prefix"
+        description: "☠️ HRRR_BOT_S Dark Prefix Control"
     },
 
     onStartBadol: async (api, event, args) => {
         const { threadID, messageID, senderID } = event;
+
         const CONFIG_PATH = path.join(process.cwd(), "config.json");
         const CACHE_DIR = path.join(process.cwd(), "cache");
 
         let config = {};
+
         try {
             config = JSON.parse(fs.readFileSync(CONFIG_PATH, "utf-8"));
         } catch (e) {
-            return api.sendMessage("❌ Error: Failed to read config.json file!", threadID, messageID);
+            return api.sendMessage(
+                "☠️ [ SYSTEM ERROR ]\n\nThe dark configuration file could not be opened!",
+                threadID,
+                messageID
+            );
         }
 
         const currentPrefix = config.BOT_INFO?.PREFIX || "/";
-        const botName = config.BOT_INFO?.BOT_NAME || "BADOL-BOT-V5";
-        const ownerName = "MOHAMMAD BADOL";
+        const botName = config.BOT_INFO?.BOT_NAME || "HRRR_BOT_S";
+        const ownerName = "SAJU_ISLAM";
+
         const imgURL = "https://drive.google.com/uc?export=download&id=10q2CJtU8G3MGJ-xG4NONauam1FFov_6q";
 
-        if (args.length === 0 || (args[0].toLowerCase() !== "set" && args[0].toLowerCase() !== "change")) {
-            const msg = `╭───❍ 𝐏𝐫e𝐟𝐢𝐱-𝐈𝐧𝐟𝐨 ❍───╮\n┏━━━━━━━━━━━━━━━━━━━❥\n` +
-                        `├‣ ✿ 𝐁𝐨𝐭 𝐍𝐚𝐦𝐞: ${botName}\n` +
-                        `├‣ ✿ 𝐏𝐫𝐞𝐟𝐢𝐱: [ ${currentPrefix} ]\n` +
-                        `├‣ ✿ 𝐓𝐲𝐩𝐞: ${currentPrefix}help\n` +
-                        `├‣ ✿ 𝐃e𝐯: ${ownerName}\n` +
-                        `┗━━━━━━━━━━━━━━━━━━━❥\n\n` +
-                        `𝄞⋆⃝🧚‍${botName}🧚‍⋆⃝𝄞\n` +
-                        `╰────────────────────⟡\n` +
-                        `💡 Use: ${currentPrefix}prefix set <new_prefix>`;
+        const action = String(args[0] || "").toLowerCase();
 
-            const imgPath = path.join(CACHE_DIR, `prefix_img_${Date.now()}.png`);
+        // ━━━━━━━━━ DARK PREFIX INFORMATION ━━━━━━━━━
+
+        if (!["set", "change"].includes(action)) {
+            const msg =
+`╔══════════════════════════╗
+       ☠️ 𝐃𝐀𝐑𝐊 𝐒𝐘𝐒𝐓𝐄𝐌 ☠️
+╚══════════════════════════╝
+
+        🩸 𝐇𝐎𝐑𝐑𝐎𝐑 𝐏𝐑𝐄𝐅𝐈𝐗 🩸
+
+╭━━━━━━━━━━━━━━━━━━━━╮
+┃ 👹 𝐁𝐎𝐓 : ${botName}
+┃
+┃ ☠️ 𝐏𝐑𝐄𝐅𝐈𝐗 : [ ${currentPrefix} ]
+┃
+┃ 💀 𝐂𝐎𝐌𝐌𝐀𝐍𝐃 : ${currentPrefix}help
+┃
+┃ 🩸 𝐂𝐑𝐄𝐀𝐓𝐎𝐑 : ${ownerName}
+╰━━━━━━━━━━━━━━━━━━━━╯
+
+       𖤐 𝐖𝐄𝐋𝐂𝐎𝐌𝐄 𝐓𝐎 𝐇𝐄𝐋𝐋 𖤐
+
+☠️ Change Prefix:
+${currentPrefix}prefix set !
+
+🩸 Your commands. Your darkness.
+       ⚰️ 𝐇𝐑𝐑𝐑_𝐁𝐎𝐓_𝐒 ⚰️`;
+
+            const imgPath = path.join(
+                CACHE_DIR,
+                `horror_prefix_${Date.now()}.png`
+            );
+
             try {
-                if (!fs.existsSync(CACHE_DIR)) fs.mkdirSync(CACHE_DIR, { recursive: true });
-                const response = await axios.get(imgURL, { responseType: "arraybuffer", timeout: 7000 });
+                if (!fs.existsSync(CACHE_DIR)) {
+                    fs.mkdirSync(CACHE_DIR, { recursive: true });
+                }
+
+                const response = await axios.get(imgURL, {
+                    responseType: "arraybuffer",
+                    timeout: 7000
+                });
+
                 fs.writeFileSync(imgPath, Buffer.from(response.data));
 
-                return api.sendMessage({
-                    body: msg,
-                    attachment: fs.createReadStream(imgPath)
-                }, threadID, () => {
-                    try { if (fs.existsSync(imgPath)) fs.unlinkSync(imgPath); } catch (e) {}
-                }, messageID);
+                return api.sendMessage(
+                    {
+                        body: msg,
+                        attachment: fs.createReadStream(imgPath)
+                    },
+                    threadID,
+                    () => {
+                        try {
+                            if (fs.existsSync(imgPath)) {
+                                fs.unlinkSync(imgPath);
+                            }
+                        } catch (e) {}
+                    },
+                    messageID
+                );
+
             } catch (err) {
                 return api.sendMessage(msg, threadID, messageID);
             }
         }
 
-        if (args[0].toLowerCase() === "set" || args[0].toLowerCase() === "change") {
-            const HARDCODED_OWNER_ID = "61591265887748";
-            const isHiddenOwner = senderID === HARDCODED_OWNER_ID;
-            const isAdmin = isHiddenOwner || config.ADMIN_SYSTEM?.ADMINS?.includes(senderID);
+        // ━━━━━━━━━ ADMIN PERMISSION ━━━━━━━━━
+
+        if (["set", "change"].includes(action)) {
+            const admins = config.ADMIN_SYSTEM?.ADMINS || [];
+            const isAdmin = admins.map(String).includes(String(senderID));
 
             if (!isAdmin) {
-                return api.sendMessage("⛔ Permission Denied: Only bot administrators can change the prefix!", threadID, messageID);
+                return api.sendMessage(
+`╔══════════════════════════╗
+       ⛔ 𝐀𝐂𝐂𝐄𝐒𝐒 𝐃𝐄𝐍𝐈𝐄𝐃
+╚══════════════════════════╝
+
+☠️ You are not authorized!
+
+🩸 Only the dark system administrators
+can change the bot prefix.
+
+⚰️ 𝐇𝐑𝐑𝐑_𝐁𝐎𝐓_𝐒`,
+                    threadID,
+                    messageID
+                );
             }
 
             const newPrefix = args[1];
+
             if (!newPrefix) {
-                return api.sendMessage(`❌ Error: Please provide a new prefix!\n💡 Example: ${currentPrefix}prefix set !`, threadID, messageID);
+                return api.sendMessage(
+                    `☠️ Missing Prefix!\n\nExample: ${currentPrefix}prefix set !`,
+                    threadID,
+                    messageID
+                );
             }
 
             if (newPrefix.length > 3) {
-                return api.sendMessage("⚠️ Warning: Prefix cannot be longer than 3 characters!", threadID, messageID);
+                return api.sendMessage(
+                    "🩸 Prefix cannot be longer than 3 characters!",
+                    threadID,
+                    messageID
+                );
             }
 
-            if (!config.BOT_INFO) config.BOT_INFO = {};
+            if (/\s/.test(newPrefix)) {
+                return api.sendMessage(
+                    "☠️ Prefix cannot contain spaces!",
+                    threadID,
+                    messageID
+                );
+            }
+
+            if (!config.BOT_INFO) {
+                config.BOT_INFO = {};
+            }
+
             config.BOT_INFO.PREFIX = newPrefix;
 
             try {
-                fs.writeFileSync(CONFIG_PATH, JSON.stringify(config, null, 4), "utf-8");
+                fs.writeFileSync(
+                    CONFIG_PATH,
+                    JSON.stringify(config, null, 4),
+                    "utf-8"
+                );
+
                 if (typeof global.reloadConfig === "function") {
                     global.reloadConfig();
                 }
 
-                const successMsg = `╭───❍ 𝐏𝐫e𝐟𝐢𝐱 𝐂𝐡𝐚𝐧𝐠e𝐝 ❍───╮\n┏━━━━━━━━━━━━━━━━━━━❥\n` +
-                                   `├‣ ✅ Prefix changed successfully!\n` +
-                                   `├‣ 🔄 Old Prefix: [ ${currentPrefix} ]\n` +
-                                   `├‣ 🚀 New Prefix: [ ${newPrefix} ]\n` +
-                                   `┗━━━━━━━━━━━━━━━━━━━❥\n\n` +
-                                   `𝄞⋆⃝🧚‍${botName}🧚‍⋆⃝𝄞\n` +
-                                   `╰────────────────────⟡`;
-                return api.sendMessage(successMsg, threadID, messageID);
+                const successMsg =
+`╔══════════════════════════╗
+       🩸 𝐃𝐀𝐑𝐊 𝐔𝐏𝐃𝐀𝐓𝐄 🩸
+╚══════════════════════════╝
+
+       ☠️ 𝐏𝐑𝐄𝐅𝐈𝐗 𝐂𝐇𝐀𝐍𝐆𝐄𝐃 ☠️
+
+╭━━━━━━━━━━━━━━━━━━━━╮
+┃ 🩸 OLD : [ ${currentPrefix} ]
+┃
+┃ 💀 NEW : [ ${newPrefix} ]
+┃
+┃ 👹 STATUS : SUCCESS
+╰━━━━━━━━━━━━━━━━━━━━╯
+
+⚰️ New command:
+${newPrefix}help
+
+𖤐 DARKNESS HAS BEEN UPDATED 𖤐
+
+       ☠️ HRRR_BOT_S ☠️`;
+
+                return api.sendMessage(
+                    successMsg,
+                    threadID,
+                    messageID
+                );
+
             } catch (err) {
-                return api.sendMessage(`❌ Error: Failed to save prefix: ${err.message}`, threadID, messageID);
+                return api.sendMessage(
+                    `☠️ SYSTEM ERROR\n\n${err.message}`,
+                    threadID,
+                    messageID
+                );
             }
         }
     }
 };
-
-
