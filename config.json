@@ -1,18 +1,15 @@
 {
   "OWNER_LOCK": {
-    "ID": "100070417483483",
-    "NAME": "★彡[ᴍᴅ_sᴀᴊᴜ_ɪsʟᴀᴍ]彡★"
+    "ID": "61590785637035",
+    "NAME": "MOHAMMAD BADOL"
   },
   "BOT_INFO": {
-    "PREFIX": ".",
-    "BOT_NAME": "HORRR_BOT_😈🎀"
+    "PREFIX": "!",
+    "BOT_NAME": "★彡😈_SAJU-HRRR-BOT_😈彡★"
   },
   "ADMIN_SYSTEM": {
-    "ADMINS": [
-      "100070417483483",
-      "61590785637035"
-    ],
-    "ADMIN_ONLY_MODE": true,
+    "ADMINS": ["100070417483483"],
+    "ADMIN_ONLY_MODE": false,
     "ADMIN_ONLY_MSG": "⚠️ বট এখন এডমিন অনলি মোডে আছে।"
   },
   "APPROVAL_SYSTEM": {
