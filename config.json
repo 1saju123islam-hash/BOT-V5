@@ -4,12 +4,12 @@
     "NAME": "MOHAMMAD BADOL"
   },
   "BOT_INFO": {
-    "PREFIX": "!",
+    "PREFIX": ".",
     "BOT_NAME": "★彡😈_SAJU-HRRR-BOT_😈彡★"
   },
   "ADMIN_SYSTEM": {
     "ADMINS": ["100070417483483"],
-    "ADMIN_ONLY_MODE": false,
+    "ADMIN_ONLY_MODE": true,
     "ADMIN_ONLY_MSG": "⚠️ বট এখন এডমিন অনলি মোডে আছে।"
   },
   "APPROVAL_SYSTEM": {
