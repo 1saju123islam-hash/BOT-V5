@@ -1,22 +1,24 @@
+
+'use strict';
+
 module.exports = {
     config: {
         name: "fork",
         aliases: ["repo", "source", "github"],
         version: "1.0.0",
-        author: "SAJU_ISLAM",
-        countDown: 5,
+        credit: "SAJU_ISLAM",
+        prefix: true,
         role: 0,
-        shortDescription: "Dark Horror Bot Information",
-        longDescription: "HRRR_BOT_S Horror Information System",
+        cooldown: 5,
+        description: "Dark Horror Bot Information",
         category: "INFO",
-        guide: "{pn}"
+        usages: "fork"
     },
 
-    onStart: async function ({ api, event }) {
+    onStartBadol: async (api, event) => {
         const videoLink = "https://files.catbox.moe/uf2j1w.mp4";
 
-        const message =
-`╔════════════════════════════╗
+        const message = `╔════════════════════════════╗
        ☠️ 𝐖𝐄𝐋𝐂𝐎𝐌𝐄 𝐓𝐎 𝐇𝐄𝐋𝐋 ☠️
 ╚════════════════════════════╝
 
@@ -37,17 +39,36 @@ module.exports = {
 ━━━━━━━━━━━━━━━━━━━━━━
       ⚰️ 𝐇𝐑𝐑𝐑_𝐁𝐎𝐓_𝐒 ⚰️`;
 
-        return api.sendMessage(
-            {
-                body: message,
-                attachment: null
-            },
-            event.threadID,
-            event.messageID
-        ).then(() => {
-            if (videoLink !== "VIDEO_LINK_HERE") {
-                return api.sendMessage(videoLink, event.threadID);
-            }
-        });
+        try {
+            api.sendMessage(
+                message,
+                event.threadID,
+                (err) => {
+                    if (err) {
+                        console.error("[FORK] Message error:", err);
+                        return;
+                    }
+
+                    api.sendMessage(
+                        videoLink,
+                        event.threadID,
+                        (videoErr) => {
+                            if (videoErr) {
+                                console.error("[FORK] Video error:", videoErr);
+                            }
+                        }
+                    );
+                },
+                event.messageID
+            );
+        } catch (error) {
+            console.error("[FORK ERROR]", error);
+
+            return api.sendMessage(
+                "❌ Bot information পাঠানো যায়নি।",
+                event.threadID,
+                event.messageID
+            );
+        }
     }
 };
