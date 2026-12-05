@@ -1,25 +1,18 @@
 'use strict';
 
 /**
- * 💀 owner: ওনারের হরর প্রোফাইল কার্ড
- *
- * - GIF আর ছবি প্রথমবার ডাউনলোড হয়ে cache/ ফোল্ডারে জমে থাকে
- * - ডাউনলোড ব্যর্থ হলে শুধু লেখা যায়
- * - কোনো বাইরের প্যাকেজ লাগে না (Node 18+ এর fetch ব্যবহার)
- *
- * ⚠️ ডিফল্টে এটা অ্যাডমিন-অনলি। সবাইকে দেখাতে চাইলে config.json-এর
- *    permissions.publicCommands-এ "owner" যোগ করুন।
+ * 💀 OWNER HORROR PROFILE
+ * Framework: BADOL-BOT V5
+ * Credit: MOHAMMAD BADOL
  */
 
 const fs = require('fs');
 const path = require('path');
 
-// ── বদলাতে চাইলে শুধু এই দুটো লিংক ──
-const GIF_URL = 'https://files.catbox.moe/2tj87o.gif';
-const PHOTO_URL = 'https://files.catbox.moe/2tj87o.gif';
+const GIF_URL = 'https://i.imgur.com/BBdlyL3.gif';
 
 const CACHE_DIR = path.join(__dirname, '..', 'cache');
-const MAX_BYTES = 20 * 1024 * 1024; // ২০ MB এর বেশি হলে নেবে না
+const MAX_BYTES = 20 * 1024 * 1024;
 
 const OWNER_TEXT = `☠️━━━〔 𝐎𝐖𝐍𝐄𝐑 𝐏𝐑𝐎𝐅𝐈𝐋𝐄 〕━━━☠️
 
@@ -40,6 +33,8 @@ const OWNER_TEXT = `☠️━━━〔 𝐎𝐖𝐍𝐄𝐑 𝐏𝐑𝐎𝐅𝐈
 🦇━━〔 𝐃𝐄𝐕𝐄𝐋𝐎𝐏𝐄𝐑 〕━━🦇
 
   🕷️ 𝐃𝐄𝐕𝐄𝐋𝐎𝐏𝐄𝐑 𝐁𝐘 : 𝐒𝐀𝐉𝐔_𝐈𝐒𝐋𝐀𝐌 💻
+  🕷️ 𝐅𝐑𝐀𝐌𝐄𝐖𝐎𝐑𝐊   : BADOL-BOT V5
+  🕷️ 𝐂𝐑𝐄𝐃𝐈𝐓      : MOHAMMAD BADOL
   🕷️ 𝐒𝐊𝐈𝐋𝐋       : JAVASCRIPT
   🕷️ 𝐑𝐔𝐍𝐓𝐈𝐌𝐄     : NODE.JS
   🕷️ 𝐏𝐑𝐎𝐉𝐄𝐂𝐓     : SAJU-HRRR-BOT
@@ -72,30 +67,39 @@ const OWNER_TEXT = `☠️━━━〔 𝐎𝐖𝐍𝐄𝐑 𝐏𝐑𝐎𝐅𝐈
 
    ☠️ 𝐒𝐓𝐀𝐘 𝐀𝐋𝐈𝐕𝐄... 𝐈𝐅 𝐘𝐎𝐔 𝐂𝐀𝐍 ☠️`;
 
-/**
- * লিংক থেকে ফাইল নামিয়ে cache/-এ রাখে। আগে নামানো থাকলে সেটাই ব্যবহার করে।
- * কোনো সমস্যা হলে null ফেরত দেয় (তখন শুধু লেখা যাবে)।
- */
 async function getCached(url, fileName) {
-  const file = path.join(CACHE_DIR, fileName);
   try {
-    if (fs.existsSync(file) && fs.statSync(file).size > 0) return file;
-
     fs.mkdirSync(CACHE_DIR, { recursive: true });
-    const res = await fetch(url, {
+
+    const file = path.join(CACHE_DIR, fileName);
+
+    if (fs.existsSync(file) && fs.statSync(file).size > 0) {
+      return file;
+    }
+
+    const response = await fetch(url, {
       headers: { 'User-Agent': 'Mozilla/5.0' },
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(20000)
     });
-    if (!res.ok) return null;
 
-    const buf = Buffer.from(await res.arrayBuffer());
-    if (!buf.length || buf.length > MAX_BYTES) return null;
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
 
-    const tmp = `${file}.tmp`;
-    fs.writeFileSync(tmp, buf);
-    fs.renameSync(tmp, file); // আধা-নামানো ফাইল যেন cache-এ না থাকে
+    const buffer = Buffer.from(await response.arrayBuffer());
+
+    if (!buffer.length || buffer.length > MAX_BYTES) {
+      throw new Error('Invalid file size');
+    }
+
+    const tempFile = `${file}.tmp`;
+
+    fs.writeFileSync(tempFile, buffer);
+    fs.renameSync(tempFile, file);
+
     return file;
-  } catch (_) {
+  } catch (error) {
+    console.error('[OWNER] Media download failed:', error.message);
     return null;
   }
 }
@@ -104,27 +108,51 @@ module.exports = {
   config: {
     name: 'owner',
     aliases: ['admin', 'creator', 'dev'],
-    version: '8.0.0',
-    author: 'saju_islam',
+    version: '8.1.0',
+    credit: 'MOHAMMAD BADOL',
+    prefix: true,
+    role: 1,
     cooldown: 5,
-    description: 'ওনারের হরর প্রোফাইল কার্ড দেখায়',
+    description: 'Owner horror profile card',
     category: 'Information',
-    usage: '{prefix}owner',
+    usage: '{prefix}owner'
   },
 
-  run: async ({ reply }) => {
-    const files = (
-      await Promise.all([
-        getCached(GIF_URL, 'owner_horror.gif'),
-        getCached(PHOTO_URL, 'owner_photo.png'),
-      ])
-    ).filter(Boolean);
+  onStartBadol: async (api, event, args = []) => {
+    const threadID = event.threadID;
+    const messageID = event.messageID;
 
-    if (!files.length) return reply(OWNER_TEXT);
+    try {
+      const media = await getCached(
+        GIF_URL,
+        'owner_horror.gif'
+      );
 
-    return reply({
-      body: OWNER_TEXT,
-      attachment: files.map((f) => fs.createReadStream(f)),
-    });
-  },
+      if (!media) {
+        return api.sendMessage(
+          OWNER_TEXT,
+          threadID,
+          messageID
+        );
+      }
+
+      return api.sendMessage(
+        {
+          body: OWNER_TEXT,
+          attachment: fs.createReadStream(media)
+        },
+        threadID,
+        messageID
+      );
+
+    } catch (error) {
+      console.error('[OWNER COMMAND ERROR]', error);
+
+      return api.sendMessage(
+        OWNER_TEXT,
+        threadID,
+        messageID
+      );
+    }
+  }
 };
