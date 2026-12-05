@@ -1,19 +1,29 @@
+
+'use strict';
+
+/**
+ * SAJU-HRRR-BOT / BADOL-BOT V5
+ * Credit: MOHAMMAD BADOL
+ */
+
 const fs = require('fs');
 const path = require('path');
 
 const SEND_VIDEO = true;
+
 const VIDEOS = [
   'https://i.imgur.com/ecXDl4n.mp4',
   'https://i.imgur.com/3RN6ojn.mp4',
   'https://i.imgur.com/rkcppUj.mp4'
 ];
 
-const CACHE_DIR = path.join(__dirname, '..', 'cache');
+const CACHE_DIR = path.join(process.cwd(), 'cache');
 const MAX_BYTES = 25 * 1024 * 1024;
 
 const CATEGORY_ICONS = {
   admin: '⚙️',
-  ai: '🧠',
+  'ai core': '🧠',
+  'ai image': '🪄',
   anime: '👹',
   chat: '💬',
   config: '🔧',
@@ -25,14 +35,15 @@ const CATEGORY_ICONS = {
   info: '🧿',
   information: '👑',
   media: '🎬',
+  other: '🌀',
   owner: '🏆',
-  system: '🕸️',
-  other: '🌀'
+  system: '🕸️'
 };
 
 const COMMAND_ICONS = {
+  bby: '👻',
+  owner: '🕴️',
   help: '📜',
-  owner: '👑',
   admin: '🛡️',
   kick: '🔨',
   prefix: '⚡',
@@ -41,107 +52,191 @@ const COMMAND_ICONS = {
 };
 
 const normalize = value =>
-  String(value || '').trim().toLowerCase().replace(/\.js$/i, '');
+  String(value || '')
+    .trim()
+    .toLowerCase()
+    .replace(/\.js$/i, '');
 
-function getCommands() {
-  const client = global.client || global.GoatBot;
-  const commands = client && client.commands;
+function readConfig() {
+  try {
+    return JSON.parse(
+      fs.readFileSync(
+        path.join(process.cwd(), 'config.json'),
+        'utf8'
+      )
+    );
+  } catch (error) {
+    console.error('[HELP] Config error:', error.message);
+    return {};
+  }
+}
 
-  if (commands instanceof Map) return [...commands.values()];
-  if (Array.isArray(commands)) return commands;
+function getCommandMap() {
+  const commands = global.commands;
+
+  if (commands instanceof Map) {
+    return [...commands.values()];
+  }
+
+  if (Array.isArray(commands)) {
+    return commands;
+  }
+
+  if (commands && typeof commands === 'object') {
+    return Object.values(commands);
+  }
 
   return [];
 }
 
-function getCommandPermission(command) {
-  const cfg = command.config || {};
-
-  return Number(
-    cfg.hasPermssion ??
-    cfg.hasPermission ??
-    cfg.permission ??
-    0
-  );
+function commandName(command) {
+  return command?.config?.name
+    ? String(command.config.name)
+    : '';
 }
 
-function getCategory(command) {
-  const cfg = command.config || {};
-
+function getCategory(config) {
   return String(
-    cfg.commandCategory ||
-    cfg.category ||
+    config.commandCategory ||
+    config.category ||
     'Other'
   );
 }
 
-function videoFile(index) {
-  return path.join(CACHE_DIR, `help_video_${index}.mp4`);
+/* VIDEO CACHE */
+
+function videoPath(index) {
+  return path.join(
+    CACHE_DIR,
+    `help_video_${index}.mp4`
+  );
 }
 
 async function downloadVideo(index) {
-  const file = videoFile(index);
-  const temp = `${file}.tmp`;
+  if (typeof fetch !== 'function') {
+    throw new Error('Node fetch unavailable');
+  }
 
-  const response = await fetch(VIDEOS[index], {
-    headers: { 'User-Agent': 'Mozilla/5.0' },
-    signal: AbortSignal.timeout(30000)
+  fs.mkdirSync(CACHE_DIR, {
+    recursive: true
   });
 
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const response = await fetch(VIDEOS[index], {
+    headers: {
+      'User-Agent': 'Mozilla/5.0'
+    },
+    signal: AbortSignal.timeout(35000)
+  });
 
-  const declaredSize = Number(response.headers.get('content-length')) || 0;
+  if (!response.ok) {
+    throw new Error(`Video HTTP ${response.status}`);
+  }
+
+  const declaredSize =
+    Number(response.headers.get('content-length')) || 0;
 
   if (declaredSize > MAX_BYTES) {
     throw new Error('Video too large');
   }
 
-  const buffer = Buffer.from(await response.arrayBuffer());
+  const buffer = Buffer.from(
+    await response.arrayBuffer()
+  );
 
   if (!buffer.length || buffer.length > MAX_BYTES) {
     throw new Error('Invalid video size');
   }
 
-  fs.mkdirSync(CACHE_DIR, { recursive: true });
-  fs.writeFileSync(temp, buffer);
-  fs.renameSync(temp, file);
+  const destination = videoPath(index);
+  const temporary = `${destination}.tmp`;
 
-  return file;
+  fs.writeFileSync(temporary, buffer);
+  fs.renameSync(temporary, destination);
+
+  return destination;
 }
 
+/*
+ * প্রতিবার পরের ভিডিও নির্বাচন করবে।
+ * সিরিয়াল cache ফাইলে থাকবে, তাই restart হলেও থাকবে।
+ */
 async function pickVideo() {
-  if (!SEND_VIDEO || !VIDEOS.length) return null;
+  if (!SEND_VIDEO || !VIDEOS.length) {
+    return null;
+  }
 
   try {
-    fs.mkdirSync(CACHE_DIR, { recursive: true });
+    fs.mkdirSync(CACHE_DIR, {
+      recursive: true
+    });
 
-    const cached = VIDEOS
-      .map((_, index) => index)
-      .filter(index => {
-        const file = videoFile(index);
-        return fs.existsSync(file) && fs.statSync(file).size > 0;
-      });
+    const indexFile = path.join(
+      CACHE_DIR,
+      'help_video_index.txt'
+    );
 
-    if (cached.length) {
-      const index = cached[Math.floor(Math.random() * cached.length)];
-      return videoFile(index);
+    let index = 0;
+
+    if (fs.existsSync(indexFile)) {
+      const saved = parseInt(
+        fs.readFileSync(indexFile, 'utf8').trim(),
+        10
+      );
+
+      if (Number.isInteger(saved) && saved >= 0) {
+        index = saved % VIDEOS.length;
+      }
     }
 
-    const index = Math.floor(Math.random() * VIDEOS.length);
+    const nextIndex = (index + 1) % VIDEOS.length;
+
+    const tempIndex = `${indexFile}.tmp`;
+
+    fs.writeFileSync(
+      tempIndex,
+      String(nextIndex)
+    );
+
+    fs.renameSync(tempIndex, indexFile);
+
+    const cachedFile = videoPath(index);
+
+    if (
+      fs.existsSync(cachedFile) &&
+      fs.statSync(cachedFile).size > 0
+    ) {
+      return cachedFile;
+    }
+
     return await downloadVideo(index);
+
   } catch (error) {
-    console.log('[HELP VIDEO]', error.message);
+    console.log(
+      '[HELP] Video error:',
+      error.message
+    );
+
     return null;
   }
 }
 
-function buildHeader(total, categories, prefix, page, pages) {
+/* MENU HEADER */
+
+function buildHeader(
+  total,
+  categoryCount,
+  prefix,
+  page,
+  pages,
+  botName
+) {
   return [
     '┏━━━━━━━━━━━━━━━━━━━━━━━━━━┓',
-    '┃ ☠️ 𓆩 💀 𝐒𝐀𝐉𝐔-𝐇𝐑𝐑𝐑-𝐁𝐎𝐓 💀 𓆪 ☠️',
+    `┃ ☠️ 𓆩 💀 ${botName} 💀 𓆪 ☠️`,
     '┃ 🕯️ 𝐓𝐇𝐄 𝐂𝐇𝐀𝐌𝐁𝐄𝐑 𝐎𝐅 𝐂𝐎𝐌𝐌𝐀𝐍𝐃𝐒',
     '┣━━━━━━━━━━━━━━━━━━━━━━━━━━┫',
     `┃ 🩸 COMMANDS    ⟢ ${total}`,
-    `┃ 👁️ CATEGORIES  ⟢ ${categories}`,
+    `┃ 👁️ CATEGORIES  ⟢ ${categoryCount}`,
     `┃ ⚡ PREFIX      ⟢ ${prefix}`,
     `┃ 📜 PAGE        ⟢ ${page}/${pages}`,
     '┗━━━━━━━━━━━━━━━━━━━━━━━━━━┛'
@@ -152,34 +247,106 @@ function buildFooter(prefix) {
   return [
     '',
     '┏━━━━━━━━━━━━━━━━━━━━━━━━━━┓',
-    `┃ 🩸 ${prefix}help ⤷ Menu`,
-    `┃ 👁️ ${prefix}help owner ⤷ Details`,
-    `┃ 📜 ${prefix}help 2 ⤷ Next page`,
+    `┃ 🩸 ${prefix}help ⤷ মেনু`,
+    `┃ 👁️ ${prefix}help <কমান্ড> ⤷ বিস্তারিত`,
+    `┃ 📜 ${prefix}help 2 ⤷ পরের পেজ`,
     '┃ ☠️ STAY ALIVE... IF YOU CAN',
     '┗━━━━━━━━━━━━━━━━━━━━━━━━━━┛'
   ].join('\n');
 }
 
-function buildDetails(cfg, prefix) {
-  const name = cfg.name || 'Unknown';
-  const aliases = Array.isArray(cfg.aliases)
-    ? cfg.aliases.join(', ')
-    : 'নেই';
+/* COMMAND PAGINATION */
 
-  const usage = String(cfg.usage || `${prefix}${name}`)
+function paginate(categories, budget) {
+  const pages = [];
+  let body = '';
+
+  for (const category of Object.keys(categories).sort()) {
+    const names = categories[category]
+      .slice()
+      .sort((a, b) => a.localeCompare(b));
+
+    const icon =
+      CATEGORY_ICONS[category.toLowerCase()] || '🕷️';
+
+    let section =
+      `\n\n╭─⫷ ${icon} ${category.toUpperCase()} ⌗ ${names.length} ⫸\n`;
+
+    for (let i = 0; i < names.length; i += 2) {
+      const a = names[i];
+      const b = names[i + 1];
+
+      const ia =
+        COMMAND_ICONS[a.toLowerCase()] || '🕷️';
+
+      const ib = b
+        ? COMMAND_ICONS[b.toLowerCase()] || '🕷️'
+        : '';
+
+      const row =
+        `┊ ${ia} ${a}` +
+        (b ? ` ⟡ ${ib} ${b}` : '') +
+        '\n';
+
+      if (
+        body &&
+        body.length + section.length + row.length > budget
+      ) {
+        pages.push(body);
+        body = '';
+      }
+
+      if (!body && section.length + row.length > budget) {
+        section = '';
+      }
+
+      if (!body && section) {
+        body = section;
+      }
+
+      if (body && body.length + row.length > budget) {
+        pages.push(body);
+        body = section;
+      }
+
+      body += row;
+      section = '';
+    }
+  }
+
+  if (body) {
+    pages.push(body);
+  }
+
+  return pages.length
+    ? pages
+    : ['\nকোনো কমান্ড পাওয়া যায়নি।'];
+}
+
+/* COMMAND DETAILS */
+
+function buildDetails(cfg, prefix) {
+  const aliases =
+    Array.isArray(cfg.aliases) && cfg.aliases.length
+      ? cfg.aliases.join(', ')
+      : 'নেই';
+
+  const usage = String(
+    cfg.usage || `${prefix}${cfg.name || 'command'}`
+  )
     .replace(/\{prefix\}|\{pn\}/g, prefix)
-    .replace(/\{name\}/g, name);
+    .replace(/\{name\}/g, cfg.name || 'command');
 
   return [
     '┏━━━━━━━━━━━━━━━━━━━━━━━━━━┓',
     '┃ ☠️ 𓆩 💀 COMMAND DETAILS 💀 𓆪',
     '┣━━━━━━━━━━━━━━━━━━━━━━━━━━┫',
-    `┃ 🏷️ নাম: ${name}`,
+    `┃ 🏷️ নাম: ${cfg.name || 'Unknown'}`,
     `┃ 📦 ভার্সন: ${cfg.version || 'N/A'}`,
-    `┃ 👑 লেখক: ${cfg.author || 'অজানা'}`,
-    `┃ 🗂️ ক্যাটাগরি: ${getCategory({ config: cfg })}`,
+    `┃ 👑 লেখক: ${cfg.credit || cfg.author || 'অজানা'}`,
+    `┃ 🗂️ ক্যাটাগরি: ${getCategory(cfg)}`,
     `┃ 🔗 Alias: ${aliases}`,
-    `┃ ⏳ Cooldown: ${cfg.cooldowns || cfg.cooldown || 0}`,
+    `┃ ⏳ Cooldown: ${cfg.cooldown || cfg.cooldowns || 0}`,
     '┣━━━━━━━━━━━━━━━━━━━━━━━━━━┫',
     `┃ 📝 ${cfg.description || 'বর্ণনা নেই'}`,
     `┃ 📜 ব্যবহার: ${usage}`,
@@ -187,86 +354,42 @@ function buildDetails(cfg, prefix) {
   ].join('\n');
 }
 
-function paginate(categories, budget) {
-  const pages = [];
-  let current = '';
-
-  for (const category of Object.keys(categories).sort()) {
-    const names = categories[category].slice().sort();
-    const icon = CATEGORY_ICONS[category.toLowerCase()] || '🕷️';
-
-    let section = `\n\n╭─⫷ ${icon} ${category.toUpperCase()} ⌗ ${names.length} ⫸\n`;
-
-    for (let i = 0; i < names.length; i += 2) {
-      const first = names[i];
-      const second = names[i + 1];
-
-      const firstIcon = COMMAND_ICONS[first.toLowerCase()] || '🕷️';
-      const secondIcon = second
-        ? COMMAND_ICONS[second.toLowerCase()] || '🕷️'
-        : '';
-
-      const row =
-        `┊ ${firstIcon} ${first}` +
-        (second ? ` ⟡ ${secondIcon} ${second}` : '') +
-        '\n';
-
-      if (current && current.length + section.length + row.length > budget) {
-        pages.push(current);
-        current = '';
-      }
-
-      if (section.length + row.length > budget) {
-        section = '';
-      }
-
-      if (!current && section) current += section;
-
-      if (current && current.length + row.length > budget) {
-        pages.push(current);
-        current = section;
-      }
-
-      current += row;
-      section = '';
-    }
-  }
-
-  if (current) pages.push(current);
-
-  return pages.length ? pages : ['\nকোনো কমান্ড পাওয়া যায়নি।'];
-}
+/* MAIN COMMAND */
 
 module.exports = {
   config: {
     name: 'help',
     aliases: ['menu', 'cmds'],
-    version: '7.0.0',
-    author: 'SAJU_ISLAM',
+    credit: 'MOHAMMAD BADOL',
+    prefix: true,
+    role: 0,
     cooldown: 3,
-    hasPermssion: 0,
-    commandCategory: 'info',
-    category: 'info',
-    description: 'Horror command menu',
-    usage: '{prefix}help | {prefix}help 2 | {prefix}help <command>'
+    description: 'Horror command menu with rotating videos'
   },
 
-  run: async function ({ api, event, args, permssion }) {
+  onStartBadol: async (api, event, args = []) => {
+    const threadID = event && event.threadID;
+    const messageID = event && event.messageID;
+
+    if (!threadID) return;
+
     try {
-      const { threadID, messageID } = event;
+      const config = readConfig();
 
-      const config = global.config || {};
-      const client = global.client || global.GoatBot;
-
-      const prefix =
-        config.PREFIX ||
+      const prefix = String(
+        config.BOT_INFO?.PREFIX ||
         config.prefix ||
-        '.';
+        '.'
+      );
 
-      const maxLength =
-        Number(config.safety?.maxMessageLength) || 2000;
+      const botName = String(
+        config.BOT_INFO?.BOT_NAME ||
+        config.botName ||
+        'SAJU-HRRR-BOT'
+      );
 
-      const commands = getCommands();
+      const commands = getCommandMap()
+        .filter(command => commandName(command));
 
       if (!commands.length) {
         return api.sendMessage(
@@ -276,35 +399,37 @@ module.exports = {
         );
       }
 
-      // Permission অনুযায়ী কমান্ড দেখাবে
-      const visible = commands.filter(command => {
-        if (!command || !command.config || !command.config.name) {
-          return false;
-        }
+      const first = String(
+        args[0] || ''
+      ).trim().toLowerCase();
 
-        return getCommandPermission(command) <= Number(permssion || 0);
-      });
+      /* COMMAND DETAILS */
 
-      const first = String(args[0] || '').toLowerCase();
-
-      // Command details
-      if (first && first !== 'page' && !/^\d+$/.test(first)) {
+      if (
+        first &&
+        first !== 'page' &&
+        !/^\d+$/.test(first)
+      ) {
         const target = normalize(first);
 
-        const found = visible.find(command => {
+        const found = commands.find(command => {
           const cfg = command.config;
 
           return (
             normalize(cfg.name) === target ||
-            (Array.isArray(cfg.aliases) &&
-              cfg.aliases.some(alias => normalize(alias) === target))
+            (
+              Array.isArray(cfg.aliases) &&
+              cfg.aliases.some(
+                alias => normalize(alias) === target
+              )
+            )
           );
         });
 
         if (!found) {
           return api.sendMessage(
             `⚠️ "${args[0]}" নামে কোনো কমান্ড পাওয়া যায়নি।\n` +
-            `📜 মেনু দেখতে ${prefix}help লিখো।`,
+            `📜 মেনু দেখতে: ${prefix}help`,
             threadID,
             messageID
           );
@@ -317,23 +442,29 @@ module.exports = {
         );
       }
 
-      // Category collection
+      /* CATEGORY LIST */
+
       const categories = Object.create(null);
 
-      for (const command of visible) {
-        const category = getCategory(command);
+      for (const command of commands) {
+        const category = getCategory(command.config);
 
         if (!categories[category]) {
           categories[category] = [];
         }
 
-        categories[category].push(command.config.name);
+        categories[category].push(
+          command.config.name
+        );
       }
 
-      const footer = buildFooter(prefix);
-      const budget = Math.max(300, maxLength - 550);
+      const maxLength =
+        Number(config.safety?.maxMessageLength) || 2000;
 
-      const pages = paginate(categories, budget);
+      const pages = paginate(
+        categories,
+        Math.max(350, maxLength - 600)
+      );
 
       let page = 1;
 
@@ -343,26 +474,33 @@ module.exports = {
         page = parseInt(first, 10) || 1;
       }
 
-      page = Math.max(1, Math.min(page, pages.length));
-
-      const header = buildHeader(
-        visible.length,
-        Object.keys(categories).length,
-        prefix,
-        page,
-        pages.length
+      page = Math.max(
+        1,
+        Math.min(page, pages.length)
       );
 
       const message =
-        header +
+        buildHeader(
+          commands.length,
+          Object.keys(categories).length,
+          prefix,
+          page,
+          pages.length,
+          botName
+        ) +
         pages[page - 1] +
-        footer;
+        buildFooter(prefix);
 
-      // Video optional; video fail হলেও menu যাবে
+      /* SEND MENU WITH NEXT VIDEO */
+
       const video = await pickVideo();
 
       if (!video) {
-        return api.sendMessage(message, threadID, messageID);
+        return api.sendMessage(
+          message,
+          threadID,
+          messageID
+        );
       }
 
       return api.sendMessage(
@@ -379,8 +517,8 @@ module.exports = {
 
       return api.sendMessage(
         '❌ Help Menu চালাতে সমস্যা হয়েছে। Console log পরীক্ষা করো।',
-        event.threadID,
-        event.messageID
+        threadID,
+        messageID
       );
     }
   }
